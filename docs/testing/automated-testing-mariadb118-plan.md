@@ -45,7 +45,7 @@ Windows and Linux remain mandatory release acceptance platforms.
 | 09 | Establish and approve Windows and Linux testing baselines | Complete |
 | 10 | Re-engineer OrchidApp for MariaDB 11.8 | Complete |
 | 11 | Repeat automated testing against the new version | Complete |
-| 12 | Validate database migration and application upgrades | In review |
+| 12 | Validate database migration and application upgrades | Complete |
 | 13 | Create the new application release | Pending |
 | 14 | Validate the final Windows and Linux releases | Pending |
 
@@ -481,7 +481,12 @@ and the remaining standby and provider limits. Gate 2 remains pending.
 
 The [Activity 12 upgrade evidence](activity-12-upgrade.md) records the Windows
 and Linux installed upgrade, data and photograph checks, and rollback results.
-Activity 12 is in review. Gate 2 remains pending.
+The owner approved closing Activity 12 on 28 November 2026 after
+[PR #411](https://github.com/rayfeeney/OrchidApp/pull/411) merged at
+`1897133b95729c640207c4043f4928d947faa7d4` and all eight
+[post-merge CI jobs](https://github.com/rayfeeney/OrchidApp/actions/runs/46194634392)
+passed. Activity 12 is complete. Gate 2 remains pending and release
+creation requires its separate approval.
 
 Keep this document updated as each activity is completed. Link to
 existing test inventories, CI results and release-specific acceptance
