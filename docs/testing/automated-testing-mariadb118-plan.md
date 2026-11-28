@@ -405,7 +405,7 @@ The programme is complete only after Gate 3 approval.
 | Gate | Status | Approval evidence |
 | --- | --- | --- |
 | Gate 1 - Current version baseline | Approved | Owner approval on 28 November 2026 |
-| Gate 2 - MariaDB 11.8 acceptance | Pending | Not yet approved |
+| Gate 2 - MariaDB 11.8 acceptance | Approved | Owner approved on 28 November 2026 after Activities 10 to 12 completed |
 | Gate 3 - Final release acceptance | Pending | Not yet approved |
 
 Activities 01 to 04 are recorded as complete. Activity 04 establishes
@@ -485,8 +485,12 @@ The owner approved closing Activity 12 on 28 November 2026 after
 [PR #411](https://github.com/rayfeeney/OrchidApp/pull/411) merged at
 `1897133b95729c640207c4043f4928d947faa7d4` and all eight
 [post-merge CI jobs](https://github.com/rayfeeney/OrchidApp/actions/runs/46194634392)
-passed. Activity 12 is complete. Gate 2 remains pending and release
-creation requires its separate approval.
+passed. Activity 12 is complete.
+
+The owner approved Gate 2 on 28 November 2026 after Activities 10 to 12
+completed. The approval covers the MariaDB 11.8 acceptance evidence and
+recorded test limits. Activity 13 is the next activity and is pending.
+Gate 3 remains pending.
 
 Keep this document updated as each activity is completed. Link to
 existing test inventories, CI results and release-specific acceptance
