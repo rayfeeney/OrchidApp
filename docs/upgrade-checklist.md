@@ -419,3 +419,23 @@ This subsequent security maintenance addresses GHSA-473q-m89c-ghf8; C01–C20 re
 - [ ] **Windows release and adoption:** build the complete Web and launcher payloads resolving MySqlConnector 2.6.1; verify both components and package inventory, then install through the normal stopped-app/verified-backup procedure. Check database-backed save/reopen, photos and readiness after restart.
 - [ ] **Linux/Pi release and adoption:** rebuild the linux-arm64 Web payload resolving MySqlConnector 2.6.1; retain the normal paired backup and stopped-writer upgrade process. Verify package identity, restart, database-backed save/reopen, photos and readiness.
 - [ ] **Both platforms:** retain revision/package identity and dependency-audit/CI evidence. No database migration/recreation or new setting is required; preserve TLS settings and private configuration. Old rollback binaries remain affected; recovery must retain matching application/configuration/data without treating that rollback as a security fix.
+
+## v1.5.0 MariaDB 11.8 release checklist
+
+- Use the approved v1.5.0 revision for the Windows installer and Linux
+  ARM64 archive. Record filenames, sizes, SHA-256 hashes and Windows
+  Authenticode status for the actual artifacts.
+- On Windows, close writers, verify a separate backup and retain the
+  installer recovery snapshot. Confirm MariaDB 11.8.9, readiness, data
+  and photos, backup and restart. Verify recovery separately.
+- On Linux, stop writers and verify a matching app and paired backup
+  before the engine change. Historical Pi 1 ledger adoption requires its
+  own procedure and approval. The reviewed fixture was adopted on 10.11,
+  then upgraded to 11.8.9 before applying the four migrations listed in
+  the [reviewed fixture contract](../tests/HistoricalUpgrade.Checks/legacy-adoption.json).
+  Verify migration status, application readiness, records, photos and
+  recovery against the matching historical engine and application.
+- Retain the exact-artifact acceptance record in Activity 14, including
+  appropriate ARM64 Raspberry Pi verification. See the
+  [Activity 12 candidate evidence](testing/activity-12-upgrade.md) for
+  the earlier upgrade and rollback results and their limits.

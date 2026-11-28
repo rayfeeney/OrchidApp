@@ -1,5 +1,21 @@
 # Release notes
 
+## OrchidApp v1.5.0 — MariaDB 11.8
+
+Windows bundles MariaDB 11.8.9. The installer captures an offline recovery
+snapshot before upgrading an existing database. Close OrchidApp, keep a
+verified backup off the computer, and retain the recovery snapshot until
+you have checked your records and photographs. Follow the [Windows
+recovery instructions](docs/windows-installer-recovery.md).
+
+On Linux the database server is managed separately. Stop writers and
+verify a paired backup before changing the engine or applying migrations.
+The exact historical Pi 1 specimen required ledger adoption on MariaDB
+10.11 before the engine upgrade. Review the
+[Linux installation and upgrade guide](docs/user-guides/linux/installation-upgrade.md)
+and the [v1.5.0 upgrade checklist](docs/upgrade-checklist.md#v150-mariadb-118-release-checklist)
+before planning an upgrade.
+
 ## MySqlConnector security maintenance
 
 The Web application and Windows launcher now reference MySqlConnector 2.6.1 to address [GHSA-473q-m89c-ghf8](https://github.com/advisories/GHSA-473q-m89c-ghf8), a password-disclosure issue in specific remote TLS configurations. Rebuild and deploy both Windows components or the Linux Web payload through the normal release process; source changes do not patch existing installations. No migration or new setting is required. See [validation and adoption](docs/maintenance/mysqlconnector-security.md) and the [release checklist](docs/upgrade-checklist.md#mysqlconnector-security-update).
