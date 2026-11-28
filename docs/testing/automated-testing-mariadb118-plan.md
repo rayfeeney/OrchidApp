@@ -45,7 +45,7 @@ Windows and Linux remain mandatory release acceptance platforms.
 | 09 | Establish and approve Windows and Linux testing baselines | Complete |
 | 10 | Re-engineer OrchidApp for MariaDB 11.8 | Complete |
 | 11 | Repeat automated testing against the new version | Complete |
-| 12 | Validate database migration and application upgrades | Pending |
+| 12 | Validate database migration and application upgrades | In review |
 | 13 | Create the new application release | Pending |
 | 14 | Validate the final Windows and Linux releases | Pending |
 
@@ -479,8 +479,9 @@ The [Activity 11 repeat evidence](activity-11-repeat.md) records the
 candidate CI run, the separate installed Windows and Debian 13 checks,
 and the remaining standby and provider limits. Gate 2 remains pending.
 
-Next activity: 12 - Validate database migration and application upgrades.
-Status: Pending.
+The [Activity 12 upgrade evidence](activity-12-upgrade.md) records the Windows
+and Linux installed upgrade, data and photograph checks, and rollback results.
+Activity 12 is in review. Gate 2 remains pending.
 
 Keep this document updated as each activity is completed. Link to
 existing test inventories, CI results and release-specific acceptance
