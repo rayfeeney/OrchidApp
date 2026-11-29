@@ -46,8 +46,8 @@ Windows and Linux remain mandatory release acceptance platforms.
 | 10 | Re-engineer OrchidApp for MariaDB 11.8 | Complete |
 | 11 | Repeat automated testing against the new version | Complete |
 | 12 | Validate database migration and application upgrades | Complete |
-| 13 | Create the new application release | Pending |
-| 14 | Validate the final Windows and Linux releases | Pending |
+| 13 | Create the new application release | Complete |
+| 14 | Validate the final Windows and Linux releases | In review |
 
 The 14 programme references are fixed. Do not add, remove, renumber
 or silently redefine activities without owner approval.
@@ -78,7 +78,7 @@ a link to an existing authoritative evidence record.
 | Development environment | Windows DEV PC |
 | Production Raspberry Pis | No destructive testing |
 | Additional financial expenditure | GBP 0 |
-| Release version | Decide following re-engineering |
+| Release version | v1.5.0, approved by the owner |
 
 Confirm the exact current release, database versions, installer,
 source commit and specimen identities during the existing test review.
@@ -489,8 +489,10 @@ passed. Activity 12 is complete.
 
 The owner approved Gate 2 on 28 November 2026 after Activities 10 to 12
 completed. The approval covers the MariaDB 11.8 acceptance evidence and
-recorded test limits. Activity 13 is the next activity and is pending.
-Gate 3 remains pending.
+recorded test limits. Activity 13 created the owner-approved v1.5.0
+draft from [PR #414](https://github.com/rayfeeney/OrchidApp/pull/414).
+The [Activity 14 release acceptance record](activity-14-release-acceptance.md)
+is in review. Gate 3 remains pending.
 
 Keep this document updated as each activity is completed. Link to
 existing test inventories, CI results and release-specific acceptance
