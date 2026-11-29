@@ -61,5 +61,5 @@ the accepted recovery record was readable and matched
 No job was started manually.
 
 Local DEV reports are retained under `dist/activity14-windows-evidence/`
-and `dist/activity14-linux-evidence/`. The draft remains unpublished.
-Gate 3 still requires owner approval.
+and `dist/activity14-linux-evidence/`.
+The owner approved Gate 3 and v1.5.0 publication on 29 November 2026.

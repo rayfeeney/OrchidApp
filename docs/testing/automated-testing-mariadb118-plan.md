@@ -47,7 +47,7 @@ Windows and Linux remain mandatory release acceptance platforms.
 | 11 | Repeat automated testing against the new version | Complete |
 | 12 | Validate database migration and application upgrades | Complete |
 | 13 | Create the new application release | Complete |
-| 14 | Validate the final Windows and Linux releases | In review |
+| 14 | Validate the final Windows and Linux releases | Complete |
 
 The 14 programme references are fixed. Do not add, remove, renumber
 or silently redefine activities without owner approval.
@@ -406,7 +406,7 @@ The programme is complete only after Gate 3 approval.
 | --- | --- | --- |
 | Gate 1 - Current version baseline | Approved | Owner approval on 28 November 2026 |
 | Gate 2 - MariaDB 11.8 acceptance | Approved | Owner approved on 28 November 2026 after Activities 10 to 12 completed |
-| Gate 3 - Final release acceptance | Pending | Not yet approved |
+| Gate 3 - Final release acceptance | Approved | Owner approved on 29 November 2026 |
 
 Activities 01 to 04 are recorded as complete. Activity 04 establishes
 and verifies the isolated Linux environments described above.
@@ -492,7 +492,9 @@ completed. The approval covers the MariaDB 11.8 acceptance evidence and
 recorded test limits. Activity 13 created the owner-approved v1.5.0
 draft from [PR #414](https://github.com/rayfeeney/OrchidApp/pull/414).
 The [Activity 14 release acceptance record](activity-14-release-acceptance.md)
-is in review. Gate 3 remains pending.
+was merged in [PR #415](https://github.com/rayfeeney/OrchidApp/pull/415).
+The owner approved Gate 3 and publication of the verified v1.5.0 release
+on 29 November 2026. Activity 14 and the controlled programme are complete.
 
 Keep this document updated as each activity is completed. Link to
 existing test inventories, CI results and release-specific acceptance
