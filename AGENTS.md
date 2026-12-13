@@ -16,8 +16,27 @@ Read [docs/index.md](docs/index.md) and [CONTRIBUTING.md](CONTRIBUTING.md) befor
 - Preserve unrelated uncommitted changes and existing branches. Do not discard, stash, overwrite or delete unrelated owner changes without approval.
 - Submit changes through pull requests rather than committing directly to main.
 - Review applicable local validation and CI results before merging. Verify applicable post-merge CI results.
-- Review the finished commit and return the development checkout to an appropriate state after completing work.
+- Review the finished commit and follow the mandatory development completion and repository housekeeping requirements.
 - Do not introduce paid services, licences, subscriptions or infrastructure without explicit owner approval.
+
+## Development completion and repository housekeeping
+
+Following successful pull request merge and applicable post-merge validation:
+
+- Confirm that the pull request has been merged into main.
+- Return the primary development checkout to main and synchronise it with origin/main using a fast-forward-only update.
+- Maintain GitHub automatic deletion of merged pull request branches.
+- Verify that completed local development branches contain no outstanding unmerged work before deleting them.
+- Account for squash merges by verifying the branch against the exact head commit of its merged pull request where commit ancestry alone is insufficient.
+- Remove temporary development, testing and release build worktrees when their purpose has been completed.
+- Inspect worktrees for uncommitted changes and preserve required release artifacts, testing evidence and recovery material before removal.
+- Prune obsolete remote-tracking references.
+- Retain branches and worktrees required for outstanding development, investigation or recovery activities.
+- Do not delete unrelated branches, unmerged work, release tags, published releases or required historical evidence without explicit owner approval.
+- Verify that the primary development working tree is clean and that main is aligned with origin/main.
+- Report any retained branches, worktrees or outstanding housekeeping requirements and explain why they remain necessary.
+
+Repository housekeeping is a mandatory part of completing development work, not an optional subsequent activity.
 
 ## Architectural consistency and implementation reuse
 
