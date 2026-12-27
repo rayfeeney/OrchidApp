@@ -28,6 +28,8 @@ Run the synthetic checker tests from the repository root:
 python -B tests/Governance.Checks/checks.py -v
 ```
 
+The synthetic suite includes long malformed and valid Markdown destination inputs in a subprocess with a ten-second timeout, to detect exponential regular-expression backtracking without hanging the CI job. It also checks supported link forms and existing link/anchor behaviour. It does not establish general Markdown parser completeness or performance for every possible input.
+
 For local structural validation, supply the reviewed base revision. On Windows use the installed Git Bash path rather than the WSL launcher if needed. Outputs should be outside the repository (or an explicitly ignored evidence directory), not committed. Include `--pr-body` with a file containing the same body submitted to the PR for CHK-05/13.
 
 ```powershell

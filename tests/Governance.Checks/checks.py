@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -63,6 +64,27 @@ class StructuralChecks(unittest.TestCase):
                          'docs/space name.md': '# OK\n'})
         result = [(reason, target) for _, reason, _, target in G.docs_findings(tree)]
         self.assertEqual(result, [('missing-target', 'Guide.md'), ('missing-anchor', 'guide.md#does-not-exist')])
+
+    def test_markdown_link_destination_compatibility(self):
+        text = ('[label](guide.md)\n![image](image.png)\n'
+                '[a [b]](guide.md#anchor "title")\n'
+                '[paren](path(a).md)\n[spaces](<space name.md>)\n')
+        self.assertEqual(list(G.markdown_links(text)),
+                         [('guide.md', 1), ('image.png', 2), ('guide.md#anchor', 3),
+                          ('path(a).md', 4), ('<space name.md>', 5)])
+
+    def test_markdown_link_malformed_destination_bounded(self):
+        # Isolate the test so a backtracking regression fails rather than hangs CI.
+        script = (
+            "import runpy, sys; "
+            "links = runpy.run_path(sys.argv[1])['markdown_links']; "
+            "assert list(links('[](' + '!' * 10000)) == []; "
+            "assert list(links('[valid](' + 'a' * 10000 + '.md)')) "
+            "== [('a' * 10000 + '.md', 1)]"
+        )
+        subprocess.run([sys.executable, '-B', '-c', script,
+                        str(ROOT / 'scripts/check-governance.py')],
+                       check=True, capture_output=True, timeout=10)
 
     def test_escaping_and_reference(self):
         tree = FakeTree({'docs/index.md': '[outside](../../outside.md)\n[missing][x]\n'})

@@ -26,7 +26,9 @@ REQUIRED_OWNERS = ('AGENTS.md', 'CONTRIBUTING.md', 'docs/index.md',
                    'docs/documentation-map.md', 'docs/current-state.md',
                    'docs/testing-evidence.md', 'docs/architecture.md',
                    'docs/maintenance/development-governance-programme.md')
-LINK = re.compile(r'!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*(<[^>\n]+>|(?:[^\s()]+|\([^()]*\))+)(?:\s+["\'][^\n]*?["\'])?\s*\)')
+# Destination alternatives consume one non-parenthesis character or one balanced pair.
+# Do not nest a variable-length character run inside the repeated alternatives.
+LINK = re.compile(r'!?\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*(<[^>\n]+>|(?:[^\s()]|\([^()]*\))+)(?:\s+["\'][^\n]*?["\'])?\s*\)')
 DEFINITION = re.compile(r'^ {0,3}\[([^\]]+)\]:\s*(<[^>]+>|\S+)', re.M)
 REFERENCE = re.compile(r'!?\[([^\]\n]+)\]\[([^\]\n]*)\]')
 MIGRATIONS = 'database/migrations/'
