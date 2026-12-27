@@ -14,9 +14,9 @@ OrchidApp is a self-hosted orchid collection manager for plants, taxonomy, locat
 | Role | Support and entry point |
 | --- | --- |
 | Windows application | Installer-led package; [Windows contract](docs/windows-upgrade-contract.md). Do not overwrite an installed app with a ZIP. |
-| Raspberry Pi/Linux server | MariaDB and systemd; [installation and upgrade guide](docs/user-guides/linux/installation-upgrade.md). Current fresh-creation automation has documented blockers. |
+| Raspberry Pi/Linux server | MariaDB and systemd; [installation and upgrade guide](docs/user-guides/linux/installation-upgrade.md). See the creation contract for remaining implementation limitations. |
 | iPhone/iPad and Mac browsers | Clients connecting to an existing server; [iOS](docs/user-guides/ios/home-screen-web-app.md) and [Safari Dock](docs/user-guides/macos/safari-web-app.md) instructions. No standalone Mac server release is implied. |
-| Owner's local environmental monitoring | Bespoke to one installation. It is not a requirement or general feature for other installations. See [local monitoring](docs/local-installation/greenhouse-monitoring.md); installation opt-in isolation still needs code work. |
+| Owner's local environmental monitoring | Bespoke to one installation. It is not a requirement or general feature for other installations. See [local monitoring](docs/local-installation/greenhouse-monitoring.md); monitoring is disabled by default and must be explicitly enabled only on supported ARM/ARM64 Linux. See the [platform contract](docs/environment-summary-platform.md). |
 
 ## Features and data ownership
 
@@ -28,7 +28,7 @@ The data model assigns structural lifecycle work to stored procedures and uses E
 
 A new database must be built from database/schema/ and required reference seeds alone. Historical migrations are not a creation mechanism. Baseline metadata must permit only subsequent changes to be applied later. The [creation contract](docs/database-creation.md) identifies current automation gaps; do not replay migrations to work around them.
 
-Back up and verify a recovery path before upgrades. Application binaries are replaceable; the database, photos, configuration and settings are durable data. The [C01–C20 code changes are complete](docs/history/code-change-backlog.md). Remaining installed release and recovery acceptance is tracked in the [current work list](docs/current-state.md); earlier Windows upgrade paths are outside the agreed v1.4.0 scope.
+Back up and verify a recovery path before upgrades. Application binaries are replaceable; the database, photos, configuration and settings are durable data. The [C01–C20 code changes are complete](docs/history/code-change-backlog.md). The v1.5.0 release and verified upgrade/recovery scope are recorded in [current state](docs/current-state.md) and [release acceptance](docs/testing/activity-14-release-acceptance.md). Earlier Windows upgrade paths remain outside that accepted scope.
 
 ## Security and licence
 

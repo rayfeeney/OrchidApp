@@ -2,13 +2,21 @@
 
 Use a separate development MariaDB server/database and upload directory. Run commands from the repository root in PowerShell 7. Never use the live collection for setup, hooks or experiments. Fresh databases come only from schema and required seeds; historical migration replay is not a setup step.
 
+## Current runtime and setup limitation
+
+The current development target is .NET 8 and MariaDB 11.8. The Windows release bundles 11.8.9 independently of the developer's installed server; see the [accepted release](testing/activity-14-release-acceptance.md).
+
+**CODE-01 (open):** the existing `scripts/DevSetup/setup.ps1` still requires 10.11 client/dump tools and a 10.11 server; it rejects 11.8 before hook activation. The automated first-time 11.8 setup sequence is therefore blocked at that check. Do not downgrade the current development server, weaken the guard, bypass the mandatory hook, or treat a failed setup as successful. Existing configured development checkouts retain their normal startup/update/export workflow and must retain the mandatory hook. Correcting the guard requires separate owner approval.
+
+**CODE-02 (open):** the shared tool resolver still falls back to the Windows MariaDB 10.11 installation path. Set verified explicit 11.8 tool paths or use the intended tools on PATH; this does not fix CODE-01. See [current state](current-state.md) and the [creation contract](database-creation.md).
+
 ## First-time Windows setup order
 
 Use Windows x64 and complete these steps in order. Run commands from the repository root unless stated otherwise.
 
 1. Install the development prerequisites and clone the Git repository. Inno Setup and full Windows packaging preparation are optional for source development.
-2. Create the private `.env` and load the explicit administration environment below. Start the isolated MariaDB 10.11 server and ensure both configurations select the same development target.
-3. Run `pwsh ./scripts/DevSetup/setup.ps1` to check tools/server connectivity and enable hooks. It does not create the database.
+2. Create the private `.env` and load the explicit administration environment below. Start the isolated MariaDB 11.8 server and ensure both configurations select the same development target.
+3. The prerequisite check and hook activation step is `pwsh ./scripts/DevSetup/setup.ps1`. It does not create the database. Stop here for a new 11.8 setup until CODE-01 is separately resolved and the setup validated.
 4. Run the schema-and-seeds database creation command below against an absent/empty target.
 5. Restore .NET packages, check native dependencies and run the configuration/native checks below.
 6. Start the app and test database-backed and photo workflows. Inspect the working tree and verify the hook before committing.
@@ -56,7 +64,7 @@ The pre-commit hook now uses `scripts/DevSetup/export-schema.ps1`, which reads t
 | Editor and graphical Git client | VS Code is an optional editor; GitHub Desktop is an optional graphical Git client. Neither replaces the command-line Git, PowerShell or .NET requirements. |
 | PowerShell | 7 or newer; use pwsh, including on Linux |
 | .NET | SDK 8 plus .NET 8 and ASP.NET Core 8 runtimes. The repository selects an installed .NET 8 SDK through global.json. |
-| MariaDB | **Download and install MariaDB 10.11**, including the server and the `mariadb` and `mariadb-dump` command-line tools. On Windows, install into `C:\Program Files\MariaDB 10.11`. Set a root password during installation and keep it private. |
+| MariaDB | MariaDB 11.8 server and matching `mariadb` and `mariadb-dump` command-line tools. Verify the actual installation paths and server version. Keep credentials private. CODE-01 blocks the existing automated first-time setup check on this target; do not bypass it. |
 | Photo processing | **Check the Windows native runtime before testing.** Git tracks libvips 8.18.2 support files here, but not the ignored `bin` DLLs/executables; a clone alone does not supply the complete runtime. On Windows x64, run `pwsh ./scripts/restore-windows-runtime.ps1 -LibVipsOnly` from the repository root; this checks an existing runtime or downloads, verifies and installs the full pinned libvips 8.18.2 archive into `app/runtime/libvips/win-x64` when `libvips-42.dll` is absent without Chocolatey or a manual installer. On Linux, install libvips with PNG, JPEG and HEVC HEIF decoding support using your distribution's package manager (Ubuntu CI uses `libvips-tools`). After installation, run `pwsh ./scripts/DevSetup/run.ps1 -CheckOnly` to verify native photo processing. |
 | .NET application packages | **No manual download or installation required.** The required packages are defined in the repository and downloaded automatically by .NET when you first build or run the app. Internet access is required for that first download. |
 | Formatted-text editor | Quill 2.0.3 JavaScript and CSS are already bundled under `src/OrchidApp.Web/wwwroot/lib/quill/`. No separate installation or CDN download is required. Retain the bundled editor assets and legal notices when packaging. |
@@ -65,7 +73,7 @@ The pre-commit hook now uses `scripts/DevSetup/export-schema.ps1`, which reads t
 | Python 3 | **Download and install Python 3 separately.** It is not included in the repository. On Windows, enable the installer option to add Python to PATH. Open a new terminal and run `python --version` (or `python3 --version` on Linux) to confirm Python 3 is available. It is required to run the repository checks. |
 | Windows launcher | **No additional installation required** once the .NET SDK is installed. The launcher source is included in the repository. Develop and build it on Windows. |
 | Windows installer creation | **Download and install [Inno Setup 7](https://jrsoftware.org/isdl.php) on your Windows PC.** Install it in `C:\Program Files\Inno Setup 7`, where the repository build script expects it. It is not included in the repository. |
-| Windows packaged runtimes | **No additional manual download required** when MariaDB 10.11 is installed as described below. The repository script prepares the runtime files needed for the installer; see Windows packaging preparation below. |
+| Windows packaged runtimes | The repository packaging script independently downloads and verifies the pinned MariaDB 11.8.9 Windows runtime and prepares the installer files; see Windows packaging preparation below. |
 
 ### Check installed software
 
@@ -78,10 +86,10 @@ On the PC being set up, open a new PowerShell 7 terminal after installing the so
 | .NET SDK | `dotnet --list-sdks` | At least one .NET 8 SDK. Run `dotnet --version` from the repository root to check the selected SDK. |
 | .NET runtimes | `dotnet --list-runtimes` | Both `Microsoft.NETCore.App 8.x` and `Microsoft.AspNetCore.App 8.x`. |
 | Python | `python --version` (Linux: `python3 --version`) | Python 3.x. |
-| MariaDB client (Windows) | `& 'C:\Program Files\MariaDB 10.11\bin\mariadb.exe' --no-defaults --version` | MariaDB 10.11.x. |
-| MariaDB backup tool (Windows) | `& 'C:\Program Files\MariaDB 10.11\bin\mariadb-dump.exe' --no-defaults --version` | MariaDB 10.11.x. |
-| MariaDB server executable (Windows) | `& 'C:\Program Files\MariaDB 10.11\bin\mariadbd.exe' --no-defaults --version` | MariaDB 10.11.x. This does not prove the server is running. |
-| MariaDB tools (Linux) | Run `mariadb --no-defaults --version`, `mariadb-dump --no-defaults --version` and `mariadbd --no-defaults --version`. | Each reports MariaDB 10.11.x. |
+| MariaDB client (Windows) | `& 'C:\Program Files\MariaDB 11.8\bin\mariadb.exe' --no-defaults --version` (example; use actual path) | MariaDB 11.8.x. |
+| MariaDB backup tool (Windows) | `& 'C:\Program Files\MariaDB 11.8\bin\mariadb-dump.exe' --no-defaults --version` (example; use actual path) | MariaDB 11.8.x. |
+| MariaDB server executable (Windows) | `& 'C:\Program Files\MariaDB 11.8\bin\mariadbd.exe' --no-defaults --version` (example; use actual path) | MariaDB 11.8.x. This does not prove the server is running. |
+| MariaDB tools (Linux) | Run `mariadb --no-defaults --version`, `mariadb-dump --no-defaults --version` and `mariadbd --no-defaults --version`. | Each reports MariaDB 11.8.x for the current target. Historical fixture requirements are separate. |
 | libvips (Windows, after runtime preparation) | `& './app/runtime/libvips/win-x64/bin/vips.exe' --version` | `vips-8.18.2`. Run from the repository root. |
 | libvips (Linux) | `vips --version` | A libvips version is displayed. Check photo support using the diagnostic below. |
 | Inno Setup (Windows installer development) | Open Inno Setup and select Help > About to check the version. Run `Test-Path 'C:\Program Files\Inno Setup 7\ISCC.exe'` to check the compiler is at the expected location. | The application reports version 7.x and the path check returns `True`. |
@@ -92,9 +100,9 @@ If a command cannot be found, check that the software is installed and its comma
 
 Quill is bundled and .NET packages are downloaded automatically; neither needs a separate PC installation check. After cloning, `dotnet restore OrchidApp.sln` checks that the .NET packages can be restored. After preparing libvips, `pwsh ./scripts/DevSetup/run.ps1 -CheckOnly` checks actual native photo processing.
 
-After configuring the development database connection below, run `pwsh ./scripts/DevSetup/setup.ps1`. It checks the required tools and the running MariaDB server version/connectivity, and enables Git hooks. It does not install software, start the server, create accounts or create the database.
+The existing `pwsh ./scripts/DevSetup/setup.ps1` checks tools and server connectivity and enables Git hooks only after the 10.11 guards pass. It does not install software, start the server, create accounts or create the database. The 11.8 first-time sequence remains blocked under CODE-01.
 
-For MariaDB tools, MARIADB_EXE and MARIADB_DUMP_EXE may hold explicit executable paths, including paths with spaces. Otherwise discovery uses mariadb/mariadb-dump on PATH, then the Windows MariaDB 10.11 installation directory. One executable is selected even if PATH exposes multiple copies.
+For MariaDB tools, MARIADB_EXE and MARIADB_DUMP_EXE may hold explicit executable paths, including paths with spaces. Otherwise discovery uses mariadb/mariadb-dump on PATH, then the legacy Windows MariaDB 10.11 installation directory (CODE-02). Prefer verified explicit 11.8 executable paths where PATH is ambiguous; one executable is selected even if PATH exposes multiple copies.
 
 
 ## Create the private development configuration
@@ -111,7 +119,7 @@ The app and development update/export wrappers load `.env`. `setup.ps1`, `run.ps
 
 ## Configure administration scripts and hooks
 
-Load the same five values with the repository's literal-data reader, without retyping credentials. Configure this terminal before setup and direct database creation:
+Load the same five values with the repository's literal-data reader, without retyping credentials. Configure this terminal before direct database creation. The last setup command shown is the existing prerequisite/hook step; it is blocked on 11.8 by CODE-01. Do not proceed with a new checkout as if that step passed:
 
 ```powershell
 . ./scripts/DevSetup/Repository-Environment.ps1

@@ -168,7 +168,7 @@ The repository-root `.env` holds this development checkout's database credential
 
 ## Documentation is part of every code change
 
-Maintain docs/upgrade-checklist.md with every deployment-affecting change; preserve earlier C01–C20 coverage as historical evidence. Update its Windows/Linux actions and issue coverage together; record new settings, exact migrations, one-time actions, recurring verification and recovery implications. Keep unfinished requirements explicitly pending. Release preparation must produce a release-specific checklist and acceptance record; source/CI success alone does not certify an installed upgrade.
+Maintain docs/upgrade-checklist.md with every deployment-affecting change; preserve earlier C01–C20 coverage as historical evidence. Update its applicable Windows/Linux actions and the authoritative platform procedure; record new settings, exact migrations, one-time actions, recurring verification and recovery implications. Keep unfinished requirements explicitly pending. Release preparation must produce a release-specific checklist and acceptance record; source/CI success alone does not certify an installed upgrade.
 
 - For every change use the [documentation impact routing](docs/documentation-map.md#documentation-impact-routing). Identify potential affected documents before implementation and record each disposition in accordance with [documentation maintenance](CONTRIBUTING.md#documentation-impact-and-maintenance). Update affected current guides in the same change; any deferral requires explicit owner approval and tracked follow-up.
 - Check referenced files, links, commands, setting names/defaults and platform scope against the implementation. Record what was actually validated. Do not claim a build proves install, database, device or recovery behaviour.
@@ -190,21 +190,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Archive creation failed.' }
 
 Only the root dist is excluded; nested vendored web-library dist folders are required. The broad .env.* exclusion also omits .env.example from the ZIP. This is not a full backup or a guarantee that other files contain no secrets. See the [database creation contract](docs/database-creation.md) and [current work list](docs/current-state.md) for remaining release and operational work.
 
-Keep the installed Raspberry Pi/Linux process in the [Linux user guide](docs/user-guides/linux/installation-upgrade.md). Link other operator documents to it rather than duplicating operating commands. Follow the applicable approved source-selection, backup, migration, deployment and recovery procedure.
+Keep the installed Raspberry Pi/Linux process in the [Linux user guide](docs/user-guides/linux/installation-upgrade.md). Link other operator documents to it rather than duplicating operating commands. For routine Pi source upgrades, use the latest committed GitHub main: fetch origin main and switch to detached origin/main, recording the actual revision after stopping writers and verifying backups as specified in the guide. An explicitly approved packaged release or exact historical adoption/recovery uses its specified revision/artifact instead. Follow the applicable backup, migration, deployment and recovery procedure; do not make ad hoc source changes on a Pi.
 
 ## Automated testing and MariaDB 11.8 programme
 
-Follow the [controlled programme of work](docs/testing/automated-testing-mariadb118-plan.md) when undertaking automated testing, MariaDB 11.8 re-engineering and associated release acceptance.
+The [controlled MariaDB 11.8 programme](docs/testing/automated-testing-mariadb118-plan.md) is complete (Gate 3 and publication approved 29 November 2026). Its original sequence, baseline gates and validation evidence remain historical and must not be treated as a new active work list.
 
-- Read the programme before commencing any related work.
-- Identify the current numbered activity and its completion criteria.
-- Complete one activity at a time and respect the owner approval gates.
-- Do not expand, renumber or redefine the agreed scope without explicit owner approval.
-- Review and reuse existing tests, specimen backups and validation evidence before creating replacements.
-- Record unrelated findings as GitHub issues rather than diverting the current activity.
-- Investigate blockers only sufficiently to determine their impact on the current activity.
-- Update programme status using actual validation evidence.
-- Do not commence MariaDB 11.8 re-engineering before both current-version testing baselines have been approved.
-- Do not reopen completed activities without new evidence.
-
-The programme supplements, and does not replace, the existing repository development, architecture, database, documentation and release requirements.
+For future related changes reuse the accepted tests, protected specimen backups and evidence, follow the mandatory development lifecycle and current [testing inventory](docs/testing-evidence.md), and obtain approval for any new scope or work package. Do not reopen completed activities without new evidence or treat a historical acceptance result as proof of a new release.

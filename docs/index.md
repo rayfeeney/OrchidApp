@@ -1,55 +1,17 @@
 # OrchidApp documentation
 
-- [Pi 2 standby restore — Block 2 implementation contract](user-guides/linux/nightly-standby-restore.md), with [preparation and validated-input evidence](maintenance/pi2-standby-preparation.md)
-- [Pi 2 manual takeover and isolated write rehearsal](user-guides/linux/pi2-manual-takeover.md)
-
-- [Pi 1 multi-database OneDrive backup and email — Block 1](user-guides/linux/nightly-multi-database-backup.md), with [installed evidence and pending acceptance](maintenance/pi1-nightly-backup-block1.md)
-- [Pi 1 scheduled backup lock failure and repair — 15 November](maintenance/pi1-nightly-lock-recovery.md)
-
-Use current guides below. For each procedure, check its stated implementation limits before acting. The C01–C20 code changes are complete. Remaining release and operational acceptance is tracked in the [current work list](current-state.md); implementation evidence is preserved in the [completed backlog](history/code-change-backlog.md).
-
-- [Current status, fixed v1.4.0 work list and scope decisions](current-state.md)
-
-## Develop and maintain
-
-- [Development governance and documentation programme](maintenance/development-governance-programme.md), with [mandatory contribution process and standards](../CONTRIBUTING.md).
-
-- [Pi 1 operational historical ledger adoption candidate and validation limits](maintenance/pi130-operational-adoption.md), with [Linux operating procedure](user-guides/linux/installation-upgrade.md#historical-pi-1-v130-ledger-adoption)
-
-- [MySqlConnector security update (GHSA-473q-m89c-ghf8)](maintenance/mysqlconnector-security.md)
-
-- [Developer machine and first run](development-setup.md), with [C16 evidence and remaining acceptance](maintenance/c16-developer-setup.md)
-- [Contributing and validation](../CONTRIBUTING.md)
-- [Reproducible feature checks and release evidence](testing-evidence.md), with [C20 validation](maintenance/c20-reproducible-checks.md)
-- [Greenhouse CI execution-mode deduplication (CHAT-R04)](maintenance/ci-greenhouse-modes.md)
-- [Migration runners and incomplete-upgrade handling](migration-runners.md)
-- [Historical Linux package, application and recovery checks](historical-linux-upgrade.md), with [technical fixture review](maintenance/historical-linux-fixture-review.md) and [historical investigation](maintenance/historical-ledger-compatibility.md) and [reviewed adoption](maintenance/historical-linux-adoption.md), followed by [package/application/recovery evidence](maintenance/historical-linux-application-recovery.md)
-- [Schema-only database creation and future migrations](database-creation.md), with [C01/C02 evidence](maintenance/c01-c02-schema-baseline.md) and [C05 CI checks](maintenance/c05-ci-database-acceptance.md)
-- [Architecture](architecture.md) and [temporal design](temporal-design.md)
-- [Manual lifecycle closure and C11 upgrade acceptance](maintenance/c11-manual-closure.md)
-- [Ended plant policy and C12 upgrade acceptance](maintenance/c12-ended-plant-policy.md)
-- [Plant-event validation-message correction and checks (CHAT-R01–R03)](maintenance/event-validation-messages.md)
-- [Structural transactions and C13 acceptance](maintenance/c13-structural-transactions.md)
-- [History ordering and C14 acceptance](maintenance/c14-history-ordering.md)
-- [Windows upgrade contract](windows-upgrade-contract.md)
-- [Legacy migration reconciliation evidence](maintenance/c10-migration-reconciliation.md)
-- [Windows backup source and archive compatibility](windows-backup-format.md)
-- [Windows restore recovery evidence](maintenance/c08-restore-recovery.md)
-- [Protected backup retention evidence](maintenance/c09-backup-retention.md)
-- [Linux paired backup and recovery evidence](maintenance/c17-linux-paired-backup.md)
-- [Documentation ownership and maintenance](documentation-map.md)
-- [Completed C01–C20 code backlog (history)](history/code-change-backlog.md)
-- [Release notes](../RELEASE_NOTES.md) and [third-party notices](../THIRD_PARTY_NOTICES.md)
+Start with the task relevant to you. The accepted release is v1.5.0; see [current state](current-state.md), [release notes](../RELEASE_NOTES.md) and [exact release acceptance](testing/activity-14-release-acceptance.md) for the verified scope and outstanding work. Previous evidence does not certify a new installation or live system.
 
 ## Install and protect data
 
-Start each release/installation upgrade with the [Windows and Linux upgrade action checklist (C01–C20)](upgrade-checklist.md). It includes one-time actions, recurring verification, unfinished requirements and a per-machine completion record.
+For each release or installed-machine upgrade, use the [Windows and Linux release and upgrade checklist](upgrade-checklist.md). Follow the appropriate detailed procedure and verify recovery before changing durable data.
 
 | Task | Guide |
 | --- | --- |
 | Install or upgrade a general Raspberry Pi/Linux deployment | [Linux installation](user-guides/linux/installation-upgrade.md) |
-| Full Pi backup before upgrade | [Full backup](user-guides/linux/installation-upgrade.md#2-back-up-and-verify-recovery) |
-| Routine Linux data backup and isolated restore | [MariaDB runbook](user-guides/linux/OrchidApp-MariaDB-Backup-and-Restore-Runbook.md) |
+| Capture a complete pre-upgrade Linux recovery archive | [Back up and verify recovery](user-guides/linux/installation-upgrade.md#2-back-up-and-verify-recovery) |
+| Roll back a Linux installation | [Recover a pre-upgrade archive](user-guides/linux/installation-upgrade.md#recover-a-pre-upgrade-archive) |
+| Routine Linux paired data backup and isolated restore | [MariaDB runbook](user-guides/linux/OrchidApp-MariaDB-Backup-and-Restore-Runbook.md) |
 | Windows installation or upgrade | [Windows 01](user-guides/windows/01-InstallOrUpgradeOrchidAppOnWindows.docx) |
 | Windows first use | [Windows 02](user-guides/windows/02-PrepareOrchidAppForFirstUse.docx) |
 | Windows plant management | [Windows 03](user-guides/windows/03-AddAndManagePlantsInOrchidApp.docx) |
@@ -60,25 +22,41 @@ Start each release/installation upgrade with the [Windows and Linux upgrade acti
 | iPhone/iPad Home Screen client | [iOS client](user-guides/ios/home-screen-web-app.md) |
 | Mac Safari Dock client | [Mac client](user-guides/macos/safari-web-app.md) |
 
+The seven Word guides are current editable originals; earlier screenshots illustrate workflows, not current-release device acceptance.
+
+## Develop and maintain
+
+- [Mandatory repository rules](../AGENTS.md), [contribution process and standards](../CONTRIBUTING.md), and [development governance programme](maintenance/development-governance-programme.md).
+- [Documentation ownership and maintenance](documentation-map.md) identifies authoritative subjects and required review routing.
+- [Developer machine and first run](development-setup.md).
+- [Testing inventory, evidence and acceptance scope](testing-evidence.md).
+- [Architecture](architecture.md), [temporal design](temporal-design.md), [schema-only creation](database-creation.md) and [migration runners](migration-runners.md).
+- [Historical Linux fixture acceptance contract](historical-linux-upgrade.md) is an isolated, exact historical test path, not general Linux deployment.
+- [Windows upgrade contract](windows-upgrade-contract.md), [installer backup and recovery](windows-installer-recovery.md), and [Windows backup format and interrupted restore](windows-backup-format.md).
+- [Third-party notices](../THIRD_PARTY_NOTICES.md).
+
 ## Application references
 
-- [Formatted genus/taxon notes](rich-notes.md)
-- [Return navigation](navigation.md)
-- [Botanical and active-plant search](name-search.md)
+- [Formatted genus/taxon notes](rich-notes.md).
+- [Return navigation](navigation.md).
+- [Botanical and active-plant search](name-search.md).
+- [Photo handling, gallery removal, readiness and recovery](photo-handling.md).
 
 ## Owner's installation only
 
-[Local greenhouse monitoring](local-installation/greenhouse-monitoring.md) covers bespoke data feeds, charts, costs and permissions for the owner's one installation. [Monitoring activation](environment-summary-platform.md) explains the default-off installation policy. No other installation should need these data objects, grants, importers or settings.
+[Local greenhouse monitoring](local-installation/greenhouse-monitoring.md) covers bespoke feeds, charts, costs and permissions for one installation. [Monitoring activation](environment-summary-platform.md) explains the default-off platform policy. Other installations do not require these data objects, grants, importers or settings.
 
-## History
+- [Pi 1 opt-in nightly multi-database backup and email](user-guides/linux/nightly-multi-database-backup.md).
+- [Pi 2 nightly standby restore](user-guides/linux/nightly-standby-restore.md).
+- [Pi 2 manual takeover and isolated writable rehearsal](user-guides/linux/pi2-manual-takeover.md).
+- [Exact historical Pi 1 ledger adoption](user-guides/linux/installation-upgrade.md#historical-pi-1-v130-ledger-adoption) applies only to the reviewed historical origin.
 
-[Documentation history](history/index.md) preserves superseded guides, recent delivery records, evidence and prior release publications. They are not current operating procedures. When a docs/ file is no longer applicable, move it into docs/history/, identify the replacement and update incoming current links. Follow [AGENTS.md](../AGENTS.md) and the ownership map when changing code or documents.
-
-- [Photo policy, readiness and recovery](photo-handling.md) — C15/C19 metadata/orientation, request compensation and retained recovery records.
-- [C15/C19 implementation and validation](maintenance/c15-c19-photo-handling.md).
-
-- [Windows installer backup and recovery](windows-installer-recovery.md), with [C18 validation and limits](maintenance/c18-installer-upgrades.md).
+Earlier installed backup/standby evidence is linked from these guides and the history index; it is not a new operational health check.
 
 ## Automated testing and MariaDB 11.8 programme
 
-- [Controlled programme of work, scope, progress and acceptance gates](testing/automated-testing-mariadb118-plan.md)
+- [Completed controlled programme, scope and gates](testing/automated-testing-mariadb118-plan.md) and [v1.5.0 acceptance](testing/activity-14-release-acceptance.md). Current testing requirements and actual environment distinctions are in [testing evidence](testing-evidence.md).
+
+## History
+
+[Documentation history](history/index.md) indexes retired instructions, dated maintenance evidence, completed implementation and prior release publications. They are not current operating procedures. Retire superseded guides with replacement pointers and updated incoming links; preserve historical results and scope.

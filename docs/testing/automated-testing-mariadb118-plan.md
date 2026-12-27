@@ -4,7 +4,7 @@
 
 - Agreed baseline date: 24 November 2026.
 - Programme owner: OrchidApp project owner.
-- Status: In progress.
+- Status: Complete; all fourteen activities and Gate 3 accepted on 29 November 2026. This record retains the original programme baseline and dated evidence.
 - Scope: Automated testing, MariaDB 11.8 re-engineering and release acceptance.
 - Additional financial expenditure: GBP 0.
 
