@@ -1,6 +1,6 @@
 # Linux-specific acceptance
 
-Activity 08 uses the designated disposable Hyper-V guests. Start with `OrchidApp-Debian12`, Debian 12.15 x64 with MariaDB 10.11.19. The Debian 13/MariaDB 11.8 guest is the target environment. Keep it out of the current-version baseline run. The published v1.4.1 Linux package is ARM64, so record x64 source deployment, ARM64 emulation and physical Raspberry Pi evidence separately.
+The completed MariaDB 11.8 programme used two designated disposable Hyper-V guests. The default preflight/deployment profile remains the historical Activity 08 baseline: `OrchidApp-Debian12`, Debian 12.15 x64 with MariaDB 10.11.19. The current target profile is the designated Debian 13.8 x64 guest with MariaDB 11.8.9; use its explicit `--target` modes or the documented repeat profile when its required fixture state exists. These helpers are intentionally tied to those guest identities and environment contracts, not generic deployment scripts. Keep the baseline and target separate. Do not use operational Pis or the DEV database. Record x64 source deployment, ARM64 emulation and native Raspberry Pi acceptance separately; the v1.5.0 package and native evidence are in [Activity 14](../../docs/testing/activity-14-release-acceptance.md).
 
 ## Read-only baseline preflight
 
@@ -56,7 +56,7 @@ readiness after restarting them. The Activity 11 web service listens on
 guest loopback port 55311. See the [repeat evidence](../../docs/testing/activity-11-repeat.md)
 for the measured results and scope.
 
-## Activity 08 work
+## Historical Activity 08 baseline scope
 
 - Use the [documented Linux deployment procedure](../../docs/user-guides/linux/installation-upgrade.md), canonical schema-only creation and migration runners. Verify startup, shutdown and restart through real systemd and run the [shared browser checks](../SharedBrowser.Checks/README.md).
 - Exercise the [historical Linux specimen harness](../HistoricalUpgrade.Checks/README.md) for the frozen ARM64 fixture and apply the [paired backup and restore contract](../../docs/user-guides/linux/OrchidApp-MariaDB-Backup-and-Restore-Runbook.md) to the installed x64 guest.
@@ -105,4 +105,4 @@ The recovery and timer orchestration scripts used for these specific guest runs 
 
 [GitHub Actions run 46136490543](https://github.com/rayfeeney/OrchidApp/actions/runs/46136490543) passed on `f64e1527d48ef35e281dbe9c64b7544e3215668c`. It verified the frozen v1.3.0 ARM64 specimen with SHA-256 `7ffd16949ae07238f31447ad7d64e1444e898a00248b8e14757533bcbf00f3b5`, preserved 245 historical ledger rows, applied four forward migrations and verified a no-op second apply. Plant actions, app-only package replacement, paired recovery and recovery after a deliberate migration failure passed. A separate restore in the same run passed operational adoption checks, including interruption, lock and password handling.
 
-The workflow ran source-built ARM64 packages under emulation against isolated amd64 MariaDB 10.11.14. It used private local encrypted storage and a service-state adapter. The installed Debian 12 x64 results above used MariaDB 10.11.19 and real systemd. Physical Raspberry Pi, published v1.4.1 ARM64 package installation and live providers remain separate acceptance evidence.
+The workflow ran source-built ARM64 packages under emulation against isolated amd64 MariaDB 10.11.14. It used private local encrypted storage and a service-state adapter. The installed Debian 12 x64 results above used MariaDB 10.11.19 and real systemd. Physical Raspberry Pi and package installation are separate from this historical run; the later [Activity 14 v1.5.0](../../docs/testing/activity-14-release-acceptance.md) records native fresh deployment on isolated Debian 13 ARM64/MariaDB 11.8.6 and emulated historical upgrade on 11.8.9. Neither establishes live provider delivery or native historical migration.

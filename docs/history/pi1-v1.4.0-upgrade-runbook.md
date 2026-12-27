@@ -1,6 +1,6 @@
 # OrchidApp v1.4.0 upgrade runbook for Pi 1
 
-> This runbook records the Pi 1 v1.4.0 deployment. For current installations and upgrades, use the [Linux installation and upgrade guide](../user-guides/linux/installation-upgrade.md).
+> Historical procedure and deployment record; not current instructions. This runbook records the Pi 1 v1.4.0 deployment. For current installations and upgrades, use the [Linux installation and upgrade guide](../user-guides/linux/installation-upgrade.md).
 
 This runbook records the Pi 2 rehearsal and the checks to repeat on Pi 1. Pi 1 still needs its own maintenance window, baseline, recovery evidence and migration account verification.
 
@@ -22,7 +22,7 @@ This runbook records the Pi 2 rehearsal and the checks to repeat on Pi 1. Pi 1 s
 ## 3. Prepare and adopt the Pi 1 historical ledger
 
 - Capture Pi 1's full schema identity and original ledger row count and SHA-256. Review any differences from the historical reference explicitly and justify the baseline cutoff from the historical evidence. The Pi 2 cutoff was `202606041820` with 245 original records. Establish both values independently for Pi 1.
-- Build and review a Pi 1-specific contract and command with pinned host, schema and ledger fingerprints. Use the [historical adoption design](historical-linux-adoption.md) and [fixture adoption implementation](../../tests/HistoricalUpgrade.Checks/legacy_adoption.py) as design references. Pi 2's host guard, contract hash, schema hash and approved column-metadata difference are scoped to Pi 2.
+- Build and review a Pi 1-specific contract and command with pinned host, schema and ledger fingerprints. Use the [historical adoption design](../maintenance/historical-linux-adoption.md) and [fixture adoption implementation](../../tests/HistoricalUpgrade.Checks/legacy_adoption.py) as design references. Pi 2's host guard, contract hash, schema hash and approved column-metadata difference are scoped to Pi 2.
 - Run the read-only preflight first. Require the target, exact schema, complete ledger and expected table inventory to match. Stage a replacement InnoDB ledger with a single versioned baseline marker and the Pi 1 contract hash. Recheck the original schema and history immediately before one atomic multi-table rename.
 - Independently verify the active marker and the complete archive, including IDs, script names, original checksums and timestamps. If interrupted, inspect the actual table inventory and fingerprints before deciding whether to resume or restore. A client timeout can occur after a statement commits.
 

@@ -1,6 +1,6 @@
 # Temporal design
 
-This reference describes the temporal behaviour in the current v1.3.0 source,
+This reference describes the temporal behaviour in the current v1.5.0 source,
 reviewed against the canonical MariaDB schema, stored procedures and Razor Page
 handlers. It distinguishes intended rules from checks the implementation actually
 performs. It is a source review, not certification of a deployed database.
@@ -288,16 +288,12 @@ Preserve lineage alignment and consistent location intervals. For any temporal
 change, review calendar comparisons versus exact timestamps, unknown dates,
 same-day boundaries, ended plants, neighbouring intervals and timezone assumptions.
 
-The following need explicit implementation and tests before becoming guarantees:
+The following implementation and validation boundaries remain relevant to future changes. C11-C14 and C19 source changes are complete. The current lifecycle CI job verifies upgraded and schema-only fixtures with HTTP and Chromium; see [testing evidence](testing-evidence.md). The accepted [v1.5.0 release checks](testing/activity-14-release-acceptance.md) cover only their documented paths and do not establish every temporal case on each installed device.
 
-- C11 atomic manual closure and C12 request/date policy are implemented locally;
-  their Linux/installed acceptance and representative older DB checks remain.
+- C11 atomic manual closure and C12 request/date policy are implemented. Preserve their transaction and validation checks; do not infer universal historical data repair.
 - C19 adds photo request compensation and durable recovery records for uncertain outcomes. [Photo handling](photo-handling.md) defines confirmed rollback cleanup, retained evidence, readiness and operator review; SQL and files are not one atomic resource.
-- C14 implements the agreed display tie-breaker; Linux CI and installed UI
-  acceptance remain pending. Absolute chronology across local clock changes is
-  not promised by the current DATETIME model.
-- C13 structural rollback and parent-lock coordination require Linux/installed
-  acceptance as well as local native SQL/HTTP checks.
+- C14 implements the agreed display tie-breaker and the current lifecycle CI covers history-order cases. Absolute chronology across local clock changes is not promised by the current DATETIME model.
+- C13 structural rollback and parent-lock coordination are covered in disposable lifecycle SQL/HTTP checks. Do not infer protection for direct administrative writes or untested concurrency scenarios.
 - C12 protects propagation origin dates and forbids normal reactivation. Any
   future exceptional correction workflow would require a separate approved design.
 
@@ -324,4 +320,4 @@ destructive validation.
 
 ## Implementation follow-up
 
-[Code backlog C11–C14](history/code-change-backlog.md) tracks closure SQL, validation/ended-plant policy, structural rollback/concurrency and any agreed deterministic ordering work. No temporal code was changed by documentation cleanup. New databases use [schema-only creation](database-creation.md); later SQL corrections require forward migrations for existing databases and regenerated canonical schema.
+The [closed C11-C14 code backlog](history/code-change-backlog.md) preserves closure SQL, validation/ended-plant policy, structural rollback/concurrency and deterministic ordering evidence. No temporal code was changed by documentation cleanup. New databases use [schema-only creation](database-creation.md); later SQL corrections require forward migrations for existing databases and regenerated canonical schema.

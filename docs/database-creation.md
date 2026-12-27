@@ -4,7 +4,7 @@ Fresh databases are assembled from database/schema/ only, including reference se
 
 ## Schema manifest
 
-The generated schema/bootstrap.json records formatVersion 1, an inclusive throughMigration timestamp (YYYYMMDDHHMM), and every schema SQL file in import order with its SHA-256 checksum. Hashes normalise CRLF/CR to LF so a Windows checkout and Linux checkout agree. The current snapshot includes history through 202606041820.
+The generated schema/bootstrap.json records formatVersion 1, an inclusive throughMigration timestamp (YYYYMMDDHHMM), and every schema SQL file in import order with its SHA-256 checksum. Hashes normalise CRLF/CR to LF so a Windows checkout and Linux checkout agree. The committed manifest at the Activity 06 baseline includes history through 202610271200. Always read the actual manifest rather than hard-code its value for a later release.
 
 Import stages are tables, constraints, routines, dependency-ordered views, triggers and required reference seeds. The generator orders dependencies between quoted canonical view names and rejects cycles. Creation validates inventory, checksums, stage order, required seeds and safe relative paths before executing any SQL. Observation types, phonetic prefixes and propagation types are reference data; collection records are never seeded.
 
@@ -12,13 +12,13 @@ Only after all imports succeed is a row written to the existing schemaversion ta
 
 ## Explicit new target
 
-Use PowerShell 7+ with MariaDB 10.11 client/server. Select an isolated target and securely supply all seven environment values in that terminal:
+Use PowerShell 7+ with MariaDB 11.8 client/server for current-schema creation. Historical 10.11 fixtures have their own separate admission and test contracts. Select an isolated target and securely supply all seven environment values in that terminal:
 
 - MARIADB_HOST, MARIADB_PORT, MARIADB_USER and MARIADB_PASSWORD.
 - MARIADB_DATABASE: the exact intended database identifier.
 - MARIADB_CHARSET=utf8mb4 and MARIADB_COLLATION=utf8mb4_unicode_ci.
 
-The client is resolved from MARIADB_EXE when explicitly supplied, otherwise PATH, then the MariaDB 10.11 Program Files location on Windows. Resolution selects one executable: the first application match in PATH order, even when both /usr/bin and /bin expose the command. Explicit overrides also resolve to a single executable. On Linux install mariadb on PATH. The script does not load .env files, change working directory or silently choose an endpoint.
+The client is resolved from MARIADB_EXE when explicitly supplied, otherwise PATH, then the legacy MariaDB 10.11 Program Files location on Windows (open CODE-02). For 11.8, use verified explicit tool paths or confirm the intended client/dump on PATH; do not assume the fallback selects 11.8. Resolution selects one executable: the first application match in PATH order, even when both /usr/bin and /bin expose the command. Explicit overrides also resolve to a single executable. On Linux install mariadb on PATH. The script does not load .env files, change working directory or silently choose an endpoint.
 
 From the repository root:
 
@@ -44,13 +44,7 @@ Create no empty database by running migrations. Do not manually delete, update o
 
 Export-MariaDBSchema.ps1 requires explicit MARIADB_HOST, MARIADB_PORT, MARIADB_DATABASE, MARIADB_USER and MARIADB_PASSWORD (no MYSQL aliases or endpoint defaults) and resolves mariadb/mariadb-dump from explicit MARIADB_EXE/MARIADB_DUMP_EXE or platform tools. It regenerates the manifest after schema export using the maximum recorded DB baseline/migration timestamp, never the newest file merely present in migrations/. An export with no usable history may retain the existing cut-off only if its manifest still validates the exported schema unchanged.
 
-Do not hand-edit the generated manifest or canonical schema/checksums. For this initial manifest the generator was run against the reviewed canonical snapshot with the known inclusive cut-off:
-
-```powershell
-pwsh ./database/scripts/New-SchemaManifest.ps1 -ThroughMigration 202606041820
-```
-
-This is a maintainer generation step for an audited snapshot, not an operator command to guess a cut-off or repair a database. Future SQL fixes still require forward migrations and regenerated exports. Commit hook staging already includes database/schema, so it includes bootstrap.json.
+Do not hand-edit the generated manifest or canonical schema/checksums. The initial historical manifest used the reviewed cut-off 202606041820; that is not the current cut-off. The current committed manifest is 202610271200 at this review. The generator `New-SchemaManifest.ps1 -ThroughMigration <verified-history-timestamp>` is a maintainer generation step for an audited snapshot only, not an operator command to guess a cut-off or repair a database. Use the exporter and its verified database history in the normal development workflow. Future SQL fixes still require forward migrations and regenerated exports. Commit hook staging already includes database/schema, so it includes bootstrap.json.
 
 ## Checks and remaining acceptance
 
@@ -68,6 +62,6 @@ The C05 suite stages the production scripts and schema without a migration direc
 
 CI now uses the same production creator from a separate schema-only stage to populate its canonical MariaDB database, including seeds and baseline, before export/drift comparison. The creation/upgrade suite uses its own generated target and synthetic future migration, so it cannot contaminate the canonical drift database. The C# baseline policy check is also included in CI. No historical migration replay or manual hard-coded view ordering is used for creation.
 
-This validates current-schema creation followed by a later upgrade. Testing real older installations requires reviewed historical fixtures and remains a separate future task agreed with the owner. Existing synthetic legacy-history assertions are narrow bookkeeping tests, not proof of upgrading a historical installation.
+This validates current-schema creation followed by a later upgrade. Testing real older installations requires reviewed historical fixtures and is separate from this suite. The accepted v1.5.0 [release evidence](testing/activity-14-release-acceptance.md) records the tested Windows historical and emulated Linux historical paths and their limits. Existing synthetic legacy-history assertions are narrow bookkeeping tests, not proof of upgrading a historical installation.
 
-See [C05 evidence and remaining CI acceptance](maintenance/c05-ci-database-acceptance.md), [C01/C02 creation evidence](maintenance/c01-c02-schema-baseline.md), [C04 runner contract](migration-runners.md) and [C16 native/source-run evidence](maintenance/c16-developer-setup.md). Windows/MariaDB tests passed locally; the updated GitHub Actions/Linux run still needs confirmation. Photo/device/installer and recovery acceptance remain separate from these database checks.
+See [C05 evidence and remaining CI acceptance](maintenance/c05-ci-database-acceptance.md), [C01/C02 creation evidence](maintenance/c01-c02-schema-baseline.md), [C04 runner contract](migration-runners.md) and [C16 native/source-run evidence](maintenance/c16-developer-setup.md). The schema-contract CI job uses MariaDB 11.8.9 and passed at the Activity 05 merged baseline. Photo/device/installer and recovery acceptance remain separate from these database checks; see [current testing evidence](testing-evidence.md).

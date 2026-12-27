@@ -8,9 +8,7 @@
     "DG-05-B05"
   ],
   "exceptions": {
-    "CHK-03": [
-      {"path":"docs/maintenance/documentation-handover.md","reason":"missing-target","line":24,"target":"documentation-change-manifest.json"}
-    ],
+    "CHK-03": [],
     "CHK-11": [
       {"path":"app/backups/OrchidAppBackup_20260520_183518.zip","reason":"backups","mode":"100644","object":"ae8a79ede4dbd4eca779e45f9f34385e2ad9cd4e"},
       {"path":"app/backups/OrchidAppBackup_20260520_213805/orchids.sql","reason":"backups","mode":"100644","object":"19954620d4b78ab910a97048d8a3945beb69ea80"},

@@ -1,7 +1,7 @@
 # Windows upgrade contract
 
-This reference describes the installer-led Windows model in the current v1.3.0
-source. It distinguishes required data-safety rules from implemented checks and
+This reference describes the current installer-led Windows model for OrchidApp
+v1.5.0 with the bundled MariaDB 11.8.9 engine. It distinguishes required data-safety rules from implemented checks and
 known gaps. It is not certification of an existing installer or a successful
 end-to-end migration/restore test.
 
@@ -325,7 +325,7 @@ for the known gaps above.
 
 ## Required follow-up and current operator boundary
 
-Source-bound capture/backup and archive settings compatibility (C06/C07), explicit restore recovery (C08), migration reconciliation (C10) and protected routine retention (C09) are implemented with local checks. C18 adds real isolated Inno install/upgrade/uninstall, snapshot policy and disposable database recovery checks. CI and representative older-release/administrator installer acceptance remain pending; see [C18 evidence](maintenance/c18-installer-upgrades.md). Preserve a verified off-computer recovery copy before upgrading and obtain support for busy/ambiguous sources, changed partial targets or unsupported old state. See [C10 evidence](maintenance/c10-migration-reconciliation.md) and [C09 evidence](maintenance/c09-backup-retention.md).
+Source-bound capture/backup and archive settings compatibility (C06/C07), explicit restore recovery (C08), migration reconciliation (C10) and protected routine retention (C09) are implemented with local checks. C18 adds real isolated Inno install/upgrade/uninstall, snapshot policy and disposable database recovery checks. The current [Activity 14 release acceptance](testing/activity-14-release-acceptance.md) records clean Windows Sandbox installation and independent restoration, the tested v1.4.0/10.11.16 to v1.5.0/11.8.9 upgrade and offline rollback using the actual unsigned installer. Earlier origins and untested machine conditions are not certified. See [C18 development evidence](maintenance/c18-installer-upgrades.md). Preserve a verified off-computer recovery copy before upgrading and obtain support for busy/ambiguous sources, changed partial targets or unsupported old state. See [C10 evidence](maintenance/c10-migration-reconciliation.md) and [C09 evidence](maintenance/c09-backup-retention.md).
 
 Before restoring on a replacement PC, preserve the trusted ZIP separately and do not run a new empty-data backup into the only fixed-name cloud copy. A cloud destination is not required to select a restore ZIP. Configure future cloud backups only after verifying plants, photos, settings and subsequent startup. Included settings now restore through the supported archive layouts; verify them before enabling future backups.
 

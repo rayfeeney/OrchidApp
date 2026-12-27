@@ -1,14 +1,14 @@
 # Raspberry Pi and Linux installation and upgrades
 
-> For previous deployment evidence, see the [Pi 1 v1.4.0 record](../../maintenance/pi1-v1.4.0-upgrade-runbook.md).
+> For previous deployment evidence, see the [Pi 1 v1.4.0 record](../../history/pi1-v1.4.0-upgrade-runbook.md).
 
 This guide covers a general OrchidApp server using MariaDB and systemd. It does not install the owner's bespoke monitoring feeds/importer or EnergyMonitoring. Monitoring defaults off; leave Monitoring:Enabled absent or false. See the [activation boundary](../../environment-summary-platform.md).
 
-Fresh creation uses canonical schema, required seeds and the generated baseline manifest, with no historical migration replay. The non-overwriting creation script is implemented; Linux/MariaDB and native-photo CI passed. Real installed Pi acceptance remains pending under the [current work list](../../current-state.md). Validate on a disposable target before deployment; see the [creation contract](../../database-creation.md) and [local evidence](../../maintenance/c01-c02-schema-baseline.md).
+Fresh creation uses canonical schema, required seeds and the generated baseline manifest, with no historical migration replay. The non-overwriting creation script is implemented; Current-schema CI and native-photo checks passed; [v1.5.0 release acceptance](../../testing/activity-14-release-acceptance.md) separately records native Debian 13 ARM64 fresh deployment/restart on MariaDB 11.8.6 and the limited emulated historical path. It does not certify a native historical installation or this target. Validate on a disposable target before deployment; see the [creation contract](../../database-creation.md) and [local evidence](../../maintenance/c01-c02-schema-baseline.md).
 
 ## Prerequisites and target
 
-Use a maintainer-validated Raspberry Pi OS/Linux release and architecture, .NET 8 SDK for source publishing, MariaDB 10.11 server/client tools, PowerShell 7+, Git, native libvips image dependencies and systemd. Routine paired backups also need Python 3.9+, Bash and rclone. Pre-upgrade archives need Bash, rsync, tar/gzip and protected off-device storage. Package names/repositories differ by OS image; no universal apt list has been validated by this documentation cleanup. Track repeatable platform setup in [C16](../../history/code-change-backlog.md#c16).
+Use a maintainer-validated Raspberry Pi OS/Linux release and architecture, .NET 8 SDK for source publishing, MariaDB 11.8 server/client tools for current installations, PowerShell 7+, Git, native libvips image dependencies and systemd. Routine paired backups also need Python 3.9+, Bash and rclone. Pre-upgrade archives need Bash, rsync, tar/gzip and protected off-device storage. Package names/repositories differ by OS image; no universal apt list has been validated by this documentation cleanup. Track repeatable platform setup in [C16](../../history/code-change-backlog.md#c16).
 
 Choose an application service account, app root (examples /opt/orchidapp), external configuration directory (/etc/orchidapp), MariaDB endpoint/account and uploads path. Use the same values throughout. Install/configure MariaDB with utf8mb4 and utf8mb4_unicode_ci; verify actual server/database settings with your administrative tools. Distribution paths such as /etc/mysql and option group mysqld are normal MariaDB compatibility names.
 
@@ -77,7 +77,7 @@ and versions before downtime. Keep uploads and secrets outside publish.
 
 ### 1. Stop processes
 
-Check the trusted Git origin, release tag and full approved commit, available
+Check the trusted Git origin and existing full commit, available
 space, `uname -m`, `dotnet --version`, and `git status --short` before
 stopping services. Review changes to `src/OrchidApp.Web/packages.lock.json`.
 If a previous RID-specific restore generated the change, save the diff
@@ -294,7 +294,7 @@ The application runtime and operating system are not included as complete instal
 
 Update the local source checkout to the latest committed code on GitHub's `main` branch.
 
-The Linux upgrade process always uses the current `origin/main`, rather than a release tag or pinned version. The checkout remains in detached HEAD mode.
+Routine source upgrades use the latest committed `origin/main`, rather than a release tag or pinned version. The checkout remains in detached HEAD mode. An explicitly approved packaged release or exact historical adoption/recovery uses its specified artifact/revision instead; do not replace a reviewed recovery set with arbitrary current source.
 
 ```bash
 cd ~/OrchidApp
@@ -394,7 +394,7 @@ Only continue to **Step 5 — Publish and deploy** when migration verification r
 
 #### Historical Pi 1 v1.3.0 ledger adoption
 
-**Candidate capability; live use remains pending implementation verification and approval.** It is limited to the exact reviewed 245-row historical ledger and schema through `202606041820`, including the 27 checksum discrepancies and retained local test entry. Other historical installations are not admitted automatically. See [implementation, interruption states and actual test limits](../../maintenance/pi130-operational-adoption.md).
+**Separate, exact historical procedure; each operational use requires its own approval and recovery evidence.** The accepted v1.5.0 historical upgrade was exercised under ARM64 emulation; it is not evidence of a native historical upgrade or authority to run this procedure on another installation. It is limited to the exact reviewed 245-row historical ledger and schema through `202606041820`, including the 27 checksum discrepancies and retained local test entry. Other historical installations are not admitted automatically. See [implementation, interruption states and actual test limits](../../maintenance/pi130-operational-adoption.md).
 
 The command is `database/scripts/adopt_pi130.py` from the complete trusted source checkout, including `tests/HistoricalUpgrade.Checks/schema_contract.py` and `legacy-adoption.json`. Python 3.9+ and the MariaDB 10.11 native client are required. It does not run migrations, publish software, start services or change database settings. Never edit old checksums, delete the local test entry, weaken fixture guards or use the fixture-only `legacy_adoption.py` on a live database.
 
