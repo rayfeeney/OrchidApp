@@ -4,6 +4,8 @@ Use one current owner for each subject. Other documents link to that owner rathe
 
 | Subject | Current owner | Related material |
 | --- | --- | --- |
+| Development governance and mandatory rules | [AGENTS.md](../AGENTS.md) | [Contribution process and standards](../CONTRIBUTING.md); [governance programme](maintenance/development-governance-programme.md) records decisions and delivery status |
+| Development procedures, evidence and contribution standards | [CONTRIBUTING.md](../CONTRIBUTING.md) | [Pull request template](../.github/pull_request_template.md); technical subjects retain their owners below |
 | Automated testing and MariaDB 11.8 programme | [Controlled programme](testing/automated-testing-mariadb118-plan.md) | Fixed scope, programme status, testing baselines and owner approval gates; existing technical contracts and testing evidence remain applicable |
 | Pi 1 dead nightly-lock repair | [Incident/acceptance](maintenance/pi1-nightly-lock-recovery.md) | Kernel-lock/process-death tests, target deployment, supervised cloud backup/email and source timer/health acceptance passed |
 | Pi 2 nightly standby restore | [Operator guide](user-guides/linux/nightly-standby-restore.md) | [Installed acceptance](maintenance/pi2-standby-preparation.md); scheduled restore/emails/live retention and writable rehearsal passed; timers resumed |
@@ -30,6 +32,22 @@ Use one current owner for each subject. Other documents link to that owner rathe
 | Owner's bespoke monitoring | [Local monitoring](local-installation/greenhouse-monitoring.md) | [Current implementation scope](environment-summary-platform.md) |
 | Completed C01–C20 implementation evidence | [Archived code backlog](history/code-change-backlog.md) | Stable historical IDs; current state owns new work and remaining acceptance |
 | Release history and retired documents | [Release notes](../RELEASE_NOTES.md), [history](history/index.md) | Recent delivery stages remain identifiable |
+
+## Documentation impact routing
+
+Identify candidate document owners before implementation. This table supports, but does not replace, technical review. Follow the [mandatory dispositions and validation](../CONTRIBUTING.md#documentation-impact-and-maintenance). Review other applicable documents and incoming links where behaviour crosses subject boundaries.
+
+| Changed area or path | Candidate authoritative documents |
+| --- | --- |
+| Governance / contribution / GitHub configuration | [Rules](../AGENTS.md), [contribution process](../CONTRIBUTING.md), this map, [index](index.md), [current state](current-state.md) and applicable programme record |
+| Web services, Razor pages/components and static UI | [Architecture](architecture.md), applicable [navigation](navigation.md), [temporal design](temporal-design.md), [rich notes](rich-notes.md), [search](name-search.md), [photo handling](photo-handling.md), [user-guide index](index.md#install-and-protect-data) |
+| Database scripts, schema, migrations, EF Core and SQL operations | [Creation](database-creation.md), [migration runners](migration-runners.md), [architecture](architecture.md), [temporal design](temporal-design.md), [upgrade checklist](upgrade-checklist.md) |
+| Dependencies, project files, runtime tools, settings and development scripts | [Developer setup](development-setup.md), [architecture](architecture.md), [contribution standards](../CONTRIBUTING.md), [test inventory](testing-evidence.md), [Windows upgrade](windows-upgrade-contract.md), [Linux installation](user-guides/linux/installation-upgrade.md), [notices](../THIRD_PARTY_NOTICES.md) |
+| Launcher, Windows packaging and installer | [Windows upgrade](windows-upgrade-contract.md), [installer recovery](windows-installer-recovery.md), [Windows backup format](windows-backup-format.md), [upgrade checklist](upgrade-checklist.md), [Windows guides](user-guides/windows/) |
+| Linux deployment, infrastructure, backup and standby | [Linux installation](user-guides/linux/installation-upgrade.md), [paired recovery](user-guides/linux/OrchidApp-MariaDB-Backup-and-Restore-Runbook.md), applicable [nightly backup](user-guides/linux/nightly-multi-database-backup.md), [standby](user-guides/linux/nightly-standby-restore.md), [takeover](user-guides/linux/pi2-manual-takeover.md), [upgrade checklist](upgrade-checklist.md) |
+| Monitoring / environment importer | [Monitoring isolation](environment-summary-platform.md), [owner monitoring](local-installation/greenhouse-monitoring.md), applicable backup/standby contracts |
+| Tests, fixtures, CI and acceptance tooling | [Test inventory](testing-evidence.md), [contribution process](../CONTRIBUTING.md), affected suite README and applicable programme/evidence record |
+| Release version, package or operational workflow | [Release notes](../RELEASE_NOTES.md), [current state](current-state.md), [upgrade checklist](upgrade-checklist.md), affected platform owners/guides and [README](../README.md) |
 
 ## Word guides and publication
 
