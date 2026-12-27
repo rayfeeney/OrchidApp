@@ -31,6 +31,12 @@ The Pi 1 operational adoption candidate adds `python tests/HistoricalUpgrade.Che
 
 Run from the source repository root with .NET 8 and Python 3 available. The selected checks are executable programs, not a conventional test-discovery suite. Their current assertions determine success; a historical number of checks is not a pass criterion.
 
+## Governance checks
+
+The [governance check suite](../tests/Governance.Checks/README.md) provides the thirteen approved structural, evidence, quality, syntax, dependency and security check areas. It is distinct from executable feature and recovery validation. The [governance programme](maintenance/development-governance-programme.md) records the measured baseline, approved exceptions and actual activation/acceptance status. Existing feature and platform jobs remain required. A passing structural or security scan cannot establish semantic correctness, safe deployment or complete security.
+
+Correction V02 (DG-05-F01) sets explicit read-only repository contents permission for the existing OrchidApp CI workflow; all eight existing jobs and three governance jobs must pass at the corrected PR head. CodeQL default setup runs independently; its initial findings and owner dispositions are tracked in the governance programme, including the open credential-storage review. Successful analysis is not proof that all findings are resolved.
+
 ## Default feature checks
 
 ```powershell

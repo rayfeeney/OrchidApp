@@ -28,11 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.x'
       - name: Verify fixture validation rules without a database
@@ -53,7 +53,7 @@ jobs:
           fi
       - name: Enable ARM64 execution
         if: inputs.application_checks
-        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        uses: docker/setup-qemu-action@ce360397dd3f832beb865e1373c09c0e9f86d70a # v4.0.0
         with:
           platforms: arm64
       - name: Build actual Linux packages without changing tracked version files
@@ -118,7 +118,7 @@ jobs:
           --adopt-and-migrate --operational-adoption-checks
       - name: Retain diagnostic reports even on compatibility failure
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: historical-linux-preflight-evidence
           path: |

@@ -15,7 +15,7 @@ These rules apply to human and AI-assisted development alike, including document
 - Complete applicable post-merge CI, status reconciliation and repository housekeeping before closing work.
 - Apply requirements proportionately; a minor classification never bypasses a mandatory contract, security safeguard or material owner decision.
 - Follow the [security standards](CONTRIBUTING.md#security-and-repository-hygiene). Never commit credentials, private configuration, live collection data/backups or unnecessary local artifacts. Existing tracked data classification is not authority to delete or rewrite history.
-- Apply existing validation controls now. Additional approved automated checks and GitHub settings are delivered through the [governance programme](docs/maintenance/development-governance-programme.md); do not describe them as implemented before validation.
+- Apply the existing validation controls and the [governance check suite](tests/Governance.Checks/README.md). Verify the actual CI results and the hosted control state recorded in the [governance programme](docs/maintenance/development-governance-programme.md); do not claim a candidate or unverified setting is active.
 
 ## Development governance
 
