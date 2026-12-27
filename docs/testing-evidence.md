@@ -10,6 +10,8 @@ The [governance check suite](../tests/Governance.Checks/README.md) provides the 
 
 The active ruleset requires all eight standard CI jobs and three governance jobs. The workflow explicitly uses read-only repository contents permissions. CodeQL default setup runs independently; initial findings, owner dispositions and the open credential-storage review are recorded in the governance programme. Successful analysis is not proof that all findings are resolved.
 
+Activity 07 validation at 20a308981292842657bbb5bc6f366bff3108a9ec: 18 existing regression tests and 40 targeted enforcement probes passed on the DEV PC (including the actual pinned scanner on a synthetic history). DG-07-F01 adds two regressions for the standalone feature-check runner's documentation impact route; all 20 passed after correction. The [programme](maintenance/development-governance-programme.md#activity-07---independent-validation-and-correction-dg-07-f01) records the scenario results, limits and the actual hosted control readback. This is governance validation, not a new application release or operational test.
+
 ## Default feature checks
 
 ```powershell

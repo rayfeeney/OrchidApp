@@ -138,6 +138,32 @@ class StructuralChecks(unittest.TestCase):
         self.assertEqual(G.required_dispositions(tree, {'database/migrations/new.sql', 'docs/changed.md'}),
                          {'docs/database-creation.md', 'docs/changed.md'})
 
+    def test_feature_runner_routes_actual_testing_authorities(self):
+        changed = {'scripts/run-feature-checks.py'}
+        map_path = 'docs/documentation-map.md'
+        tree = FakeTree({map_path: (ROOT / map_path).read_text(encoding='utf-8-sig')})
+        self.assertEqual(G.route_subjects(changed), {'Tests, fixtures, CI and acceptance tooling'})
+        required = G.required_dispositions(tree, changed)
+        self.assertTrue({'docs/testing-evidence.md', 'CONTRIBUTING.md'}.issubset(required))
+
+    def test_feature_runner_cannot_omit_documentation_dispositions(self):
+        changed = {'scripts/run-feature-checks.py'}
+        map_path = 'docs/documentation-map.md'
+        tree = FakeTree({map_path: (ROOT / map_path).read_text(encoding='utf-8-sig')})
+        required = G.required_dispositions(tree, changed)
+        for path in required:
+            tree.entries[path] = None
+        body = '\n'.join('- ' + field + ': ' +
+                         ('standard' if field == G.PR_FIELDS[1] else 'Synthetic fixture evidence')
+                         for field in G.PR_FIELDS)
+        missing = list(G.contribution_findings(body, required, changed, tree))
+        self.assertTrue(required)
+        self.assertEqual({row['path'] for check, row in missing if check == 'CHK-05' and
+                          row['reason'] == 'required documentation disposition missing'}, required)
+        body += '\n' + '\n'.join('- ' + path + ' | Reviewed - unaffected | Synthetic fixture rationale'
+                                     for path in sorted(required))
+        self.assertEqual(list(G.contribution_findings(body, required, changed, tree)), [])
+
     def test_pr_requires_fields_and_matching_dispositions(self):
         tree = FakeTree({'docs/a.md': '# A', 'docs/b.md': '# B'})
         body = '\n'.join('- ' + field + ': ' + ('standard' if field == G.PR_FIELDS[1] else 'Specific evidence')

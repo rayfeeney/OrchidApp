@@ -15,8 +15,8 @@ Activity 01/02 local audit baseline was branch docs/development-branch-cleanup a
 | 03 | Approve governance framework and material decisions; verify existing GitHub settings. | Owner accepted |
 | 04 | Implement approved procedures/standards, programme record, documentation ownership and PR template; validate scope, links, content and contribution; obtain owner acceptance and merge/housekeeping. | Owner accepted and closed |
 | 05 | Implement and baseline approved automated checks; validate and configure approved GitHub controls. | Owner accepted and closed |
-| 06 | Reconcile existing documentation and verify technical/user-guide accuracy. | In progress |
-| 07 | Independently validate revised framework, documentation and enforcement. | Not started |
+| 06 | Reconcile existing documentation and verify technical/user-guide accuracy. | Owner accepted and closed |
+| 07 | Independently validate revised framework, documentation and enforcement. | Local validation complete; final PR, owner acceptance and closure pending |
 | 08 | Owner acceptance, closure and status reconciliation. | Not started |
 
 No application functionality, unrelated refactoring, paid tooling, live operational changes or unapproved defect remediation. Activities are sequential with owner acceptance before progression. GitHub configuration changes and automated check implementation belong to 05, not 04; general documentation reconciliation belongs to 06.
@@ -273,3 +273,149 @@ Stage 06.7: owner applied the navigation/history and exact exception-retirement 
 | Seven Word guides | Stage 06.6: 78 final pages, 90 preserved embedded image instances, current text/source comparison and Word rendering. Earlier screenshots remain illustrative. |
 
 No application, SQL, workflow, operational or test implementation change is intended. The local hook, committed structural check, hosted CI/governance/CodeQL and owner independent review and acceptance must still be evidenced on the final revision. A successful source/document check does not establish live-machine health, new device acceptance or completion of separate issue #420. Closure requires the approved squash merge, post-merge verification and branch/worktree housekeeping.
+
+## Activity 07 - independent validation and correction DG-07-F01
+
+Owner authorised Activity 07 from clean main and origin/main at 20a308981292842657bbb5bc6f366bff3108a9ec and approved DG-07-D01 through DG-07-D07 on 27 December 2026: revalidate all 29 governance gaps, 45 documentation findings and seven Word guides, all 13 automated control areas and actual hosted configuration, exercise ten AI-assisted development scenarios, retain limitations and obtain separate approval for remediation, and record acceptance evidence. Stage 07.6 synthetic dry runs identified DG-07-F01: a standalone change to scripts/run-feature-checks.py did not route to the testing and acceptance-tooling documentation owners, so a complete-shaped PR body with no dispositions was accepted. Owner approved the exact-path routing correction on 27 December 2026, including regression coverage and documentation. The authoritative map remains the source of required paths. No change to application, workflow, operational tests, or exception baseline is authorised. Validate new routing with the actual map and repeat checker tests; final revision, CI and owner acceptance remain pending.
+
+
+### Activity 06 closure (27 December 2026)
+
+Owner [accepted Activity 06 and authorised merge](https://github.com/rayfeeney/OrchidApp/pull/421#issuecomment-8125640678). Exact head 6995ab18664094d567effc4fc189ebaf70c4c55f: 18 checker regressions and all 17 hosted checks passed; local schema-export hook passed without schema changes; 45 approved paths matched. Squash merge 20a308981292842657bbb5bc6f366bff3108a9ec, identical tree fa92d754320ff6d33513811d78bb8d7d5d94087d. Post-merge [CI](https://github.com/rayfeeney/OrchidApp/actions/runs/52141527098), [Governance](https://github.com/rayfeeney/OrchidApp/actions/runs/52141527042) and [CodeQL](https://github.com/rayfeeney/OrchidApp/actions/runs/52141526419) passed. Clean main aligned, one worktree, remote/local branch removed and references pruned; [closure record](https://github.com/rayfeeney/OrchidApp/pull/421#issuecomment-8125972225). Prior pending statements above describe the delivery stage, not outstanding Activity 06 work.
+
+### Activity 07.1-07.3 baseline and validation
+
+Significant validation/evidence work; the correction is limited to the approved governance checker. Activity 07.1 clean scoped branch confirmed at the exact Activity 06 merge. This is a fresh evidence-based reassessment by the implementation assistant; not a claim of independent third-party review. Owner independent review of diff, evidence, residual limitations and final acceptance remains required. No live collection, operational systems, new release, paid tooling or extra application changes.
+
+Activity 07.2: all 29 gaps assessed against existing repository owners, checker source, exact exception records and Activity 05/06 acceptance. The next table is a baseline assessment (not a new blanket approval). A = automated, P = procedural, O = owner, M = mixed. Mapped means identified control, not universal machine enforcement. R = reconciliation or approved residual. Subsequent stages below record targeted evidence.
+
+| Gap | Decision | Baseline evidence and enforcement boundary | Class | Baseline status | Subsequent checks |
+| --- | --- | --- | --- | --- | --- |
+| GAP-01 Standardised acceptance | D02/D03/D04 | CONTRIBUTING Classification/Lifecycle and gates defines three classifications, eight gates and mandatory acceptance; PR template fields; CHK-13 checks evidence shape, owner validates substance. | M | Mapped | 07.4/07.6 |
+| GAP-02 Pre-implementation evidence | D03/D04 | AGENTS Pre-implementation review, CONTRIBUTING lifecycle stage 2, PR template pre-implementation section; actual architectural/technical review is human. | M | Mapped | 07.6 |
+| GAP-03 Traceable approval | D04 | CONTRIBUTING lifecycle stage 3 and contribution evidence; material decision IDs and owner approval before implementation; PR #419/#421 acceptance recorded. CI cannot authenticate approval semantics. | M | Mapped | 07.6 |
+| GAP-04 Criteria/code/docs/tests traceability | D04 | CONTRIBUTING lifecycle stages 1/5/6 and PR template; CHK-05/13 require dispositions/fields; traceability adequacy and actual results are reviewed by owner. | M | Mapped | 07.4/07.6 |
+| GAP-05 Duplication of governance | D01 | docs/documentation-map.md assigns rules to AGENTS, process/standards to CONTRIBUTING, programme to programme record; docs/index.md points to owners. CHK-04 verifies listed owners, not semantic duplication. | M | Mapped | 07.3 |
+| GAP-06 Review standards | D12 | CONTRIBUTING Definition of completion and ongoing governance requires controlled changes to standards/tooling/thresholds, applicability review and recurring-failure review. No mandatory automated cadence claimed. | P | Mapped | 07.6 |
+| GAP-07 Documentation impact | D06 | CONTRIBUTING four precise dispositions; documentation-map routing; PR template; CHK-05 verifies routes and actual updated paths, human checks reasons. | M | Mapped | 07.3/07.4/07.6 |
+| GAP-08 Link automation | D09 | CHK-03 in structural checker/governance workflow; baseline now zero exact approved link findings; PR #421 checks passed. Common Markdown forms only, not external link/Word/general renderer completeness. | A | Mapped | 07.3/07.4 |
+| GAP-09 Version/command/config/path consistency | D06/D09 | CHK-01/02/03/06 detect specific version/path/link patterns; CONTRIBUTING requires manual source comparison of commands/config/defaults and platforms; not comprehensive semantic automation. | M | Mapped | 07.3/07.4 |
+| GAP-10 Impact routing | D01/D06 | documentation-map.md nine subject routing rows; checker route_subjects and required_dispositions; human review for cross-cutting changes. | M | Mapped | 07.4/07.6 |
+| GAP-11 Current and historical separation | D01/D06 | docs/index.md, documentation-map Review and retirement, docs/history/index.md; PR #421 relocated four former paths with preserved history. Scope of governed Markdown excludes fixed historic evidence. | M | Mapped | 07.3 |
+| GAP-12 Documentation currency at release | D11 | CONTRIBUTING Release and deployment acceptance, AGENTS Release governance, docs/upgrade-checklist Release preparation and per-upgrade record; accepted v1.5.0 evidence distinct from a new release. Future owner release gate, no new packaging. | O/P | Mapped | 07.3/07.6 |
+| GAP-13 User-guide workflow review | D06 | CONTRIBUTING Documentation impact; map Word guides and publication; Activity 06 recorded 7 guides/78 pages/90 image instances and earlier screenshots explicitly illustrative. No new device acceptance. | P | Mapped | 07.3 |
+| GAP-14 Architecture/reuse | D05 | AGENTS Architectural consistency/pre-implementation and CONTRIBUTING Technical standards/lifecycle stage 2, PR template. Review rather than machine certification. | P | Mapped | 07.6 |
+| GAP-15 Cross-language standards | D05 | CONTRIBUTING Technical standards covers C#, Razor/web, SQL, PowerShell, Python and Bash; unchanged .NET 8 and existing contracts. Not every convention machine-enforced. | M | Mapped | 07.4/07.6 |
+| GAP-16 Formatting/static analysis | D05/D09 | CHK-07 whitespace, compiler and warning-severity non-modifying analyzer/style scope; CHK-08 syntax; CodeQL additional monitoring. Explicit limitations for languages/diagnostics outside configured checks. | M | Mapped | 07.4/07.5 |
+| GAP-17 Warning baseline | D05/D09 | quality-baseline.json zero exceptions; exact diagnostic accounting in audit-governance-quality.py; Activity 05 builds 14 first-party projects, four analyzer/style reports; workflow repeats. | A | Mapped | 07.4 |
+| GAP-18 Runtime/dependency enforcement | D05/D09 | .NET 8 SDK/target/lock/version controls CHK-01/02, CHK-09 plus existing builds/runtime/package tests. Three exact CHK-02 exceptions remain CODE-01/CODE-02, not resolved defects. | M | Mapped | 07.4 |
+| GAP-19 Criteria and actual tests | D04/D07 | CONTRIBUTING Lifecycle/Validation selection and evidence; PR template explicit actual/blocked/not-executed results and independent review. CI cannot prove all criteria covered. | M | Mapped | 07.6 |
+| GAP-20 Test selection | D07 | CONTRIBUTING Validation selection and evidence, docs/testing-evidence.md Current test inventory and boundaries; separate local/CI/manual/installed/operational contexts. | P | Mapped | 07.3/07.6 |
+| GAP-21 Governance CI | D09 | governance.yml three jobs, 13 check areas and context guard; PR #421 17 checks passed and postmerge all three workflows passed. Scope incomplete for semantic truth, owner judgement and unconfigured analyses. | M | Mapped | 07.4/07.5 |
+| GAP-22 Current programme/release state | D11/D12 | docs/current-state and programme status owners, release checklist and accepted release evidence; both documents still label 06 in progress and DOC-42 pending although PR #421 closed. Reconcile this known status lag in controlled Activity 07 evidence, then Activity 08 programme closure. | P | R — status update pending | 07.3/07.7 |
+| GAP-23 Recurring dependency audit | D08/D09 | governance.yml dependency/quality job installs pinned isolated audit requirements and audits resolved NuGet/Python; prior correct machine-readable audit covered five inventories; native binaries not all audited. Hosted Dependabot to recheck. | M | Mapped | 07.4/07.5 |
+| GAP-24 Secret detection | D08/D09 | governance.yml pinned Gitleaks with verified Linux archive; metadata-only history scan; seven exact approved matches (two retired exposures, five non-secret patterns), no raw values. Nested archives not comprehensively scanned. Hosted secret scanning and push protection previously enabled; recheck. | M | Mapped | 07.4/07.5 |
+| GAP-25 Historical tracked data classification | D08 | Activity 02 originally identified 258 tracked data/backup files needing classification; Activity 05 approved frozen CHK-11 1456 exact prohibited-object identities (not equate count to 258). No confidentiality/sanitisation certification; no deletion/history rewrite authorised. Scope of individual historic data review remains separately approved/limited. | M/O | R — approved residual | 07.4/07.7 |
+| GAP-26 Rulesets | D10-A | Programme records readback of active ruleset 30628631, target main, no bypass, eleven check contexts, deletion/non-fast-forward protection and strict checks in Activity 05. Current setting not yet reverified. | A | Mapped | 07.5 |
+| GAP-27 PR template | D10 | .github/pull_request_template.md five sections, explicit impact bullet format, exact labels, approval and completion gates; CHK-05/13 validate shape. | M | Mapped | 07.4/07.6 |
+| GAP-28 Hosted merge controls | D10-A/D10-B | Activity 05 readback squash-only, PR required, zero mandated reviewers (single owner), thread resolution, eleven GitHub Actions checks; PR #421 matched-head squash merge and automatic branch deletion observed; current configuration to recheck. Owner acceptance procedural, not an enforced review count. | M | Mapped | 07.5 |
+| GAP-29 Completion/cleanup | D12 | AGENTS mandatory housekeeping, CONTRIBUTING lifecycle/definition of completion, PR template checklist; PR #421 closure comment records clean aligned main, identical trees, one worktree, branches pruned. Current activity has the single intended branch. No automatic local cleanup claim. | P | Mapped | 07.6/07.8 |
+
+Activity 07.3: fresh read-only Git tree/blob verification matched all 45 paths against approved Activity 06 manifest. The committed structural link parser checked 81 governed Markdown documents and 835 extracted links with zero internal target/anchor findings; all eight required owners existed and were referenced. Source version 1.5.0, schema cutoff 202610271200, Windows runtime 11.8.9, four current CI service image tags 11.8.9, eight standard CI jobs, 124 tracked test files and 21 suite directories verified. The 45 original DOC refs were reassessed individually:
+
+| ID | Revalidation evidence and limits |
+| --- | --- |
+| DOC-01 | development-setup.md states .NET 8 and MariaDB 11.8; CODE-01 setup client/dump guard still requires 10.11 (source lines 20, 26). Explicit blocker, not fixed code. |
+| DOC-02 | development-setup.md states CODE-02 resolver fallback and verified explicit paths/PATH; Schema-Baseline.ps1 line 86 confirms Windows 10.11 fallback. |
+| DOC-03 | database-creation.md distinguishes 202606041820 historic baseline and current 202610271200; bootstrap.json agrees. |
+| DOC-04 | database-creation.md current 11.8 client/server, explicit selection and separate 10.11 historical fixtures. |
+| DOC-05 | Linux installation prerequisites 11.8, .NET 8, libvips, systemd; historical exceptions remain separate. |
+| DOC-06 | Linux installation routine checkout uses detached latest origin/main; packaged/historical exact revision exceptions separate. |
+| DOC-07 | Paired backup runbook current MariaDB 11.8 tools; separates paired recovery from full pre-upgrade archive and historical 10.11 fixtures. |
+| DOC-08 | Windows upgrade contract current v1.5.0/11.8.9, agrees with central version and Windows runtime declaration. |
+| DOC-09 | Windows installer recovery describes actual v1.5.0 pending marker, snapshot/isolated recovery, applicable limits instead of a candidate-only claim. |
+| DOC-10 | Upgrade checklist owns reusable release and per-machine checklist; exact earlier C01-C20 checklist preserved under history. |
+| DOC-11 | Current state title is version-neutral; v1.5.0 is accepted current release. |
+| DOC-12 | Current state records exact release source, gate acceptance, Windows and Linux scope with link to exact release evidence. |
+| DOC-13 | Original superseded C01-C20/MariaDB programme pending items corrected. New routine status lag from Activity 06 merge explicitly tracked under GAP-22: governance 06 and DOC-42 pending labels still need reconciliation. |
+| DOC-14 | Current state separates accepted release, outstanding/review limitations and earlier dated operational evidence; previous full state retained. |
+| DOC-15 | README fresh database canonical-only contract, subsequent migrations, link to remaining implementation limitations; no historical migration replay workaround. |
+| DOC-16 | README monitoring is bespoke, default-off and opt-in ARM/ARM64 Linux; platform contract matches. |
+| DOC-17 | README refers to current v1.5.0, accepted scope, not generalized earlier Windows upgrade paths. |
+| DOC-18 | Root changelog directs to release notes and current state; former Linux delivery handover in history. |
+| DOC-19 | RELEASE_NOTES v1.5.0 records exact approved engine/recovery/acceptance limits; unversioned earlier entries moved to an archive. |
+| DOC-20 | Historical maintenance notes kept without inventing allocation to a release; current release acceptance linked. |
+| DOC-21 | MariaDB programme states complete all 14 activities and Gate 3 29 November; current-state/index agree. |
+| DOC-22 | Architecture current .NET 8, MariaDB 11.8, v1.5.0; props/runtime confirmed. |
+| DOC-23 | Architecture current CI, schema 11.8.9 and lifecycle/browser/backup/Windows package boundaries; four CI MariaDB images 11.8.9; photo source 25 MiB and 64 million pixels. |
+| DOC-24 | Temporal design current v1.5.0, C11-C14/C19 complete, upgraded/schema-only HTTP/Chromium lifecycle CI. |
+| DOC-25 | CONTRIBUTING current technical, check, evidence and framework requirements; current CI limits and test inventory references. |
+| DOC-26 | Migration-runner instructions distinguish current owned database and policy/process checks versus exact historical adoption; no general 10.11 prerequisite claim. |
+| DOC-27 | AGENTS explicit routine Pi latest origin/main detached selection, approved historical/package exception and recovery prerequisites; platform guide owns commands. |
+| DOC-28 | AGENTS permanent governance and testing integrity, completed historical programme separated from ongoing applicability. |
+| DOC-29 | Testing evidence specifies disposable MariaDB 11.8.9 greenhouse CI; actual CI service images confirm. |
+| DOC-30 | Dated earlier evidence separated; current testing inventory and environment distinctions explicit. |
+| DOC-31 | Verified 124 tracked test paths across 21 suite directories, eight standard and three governance jobs; historical manual workflow separate. |
+| DOC-32 | WindowsSandbox README preserves historical v1.4.1 default and explicit CandidateSha256/CandidateRevision for v1.5.0 or approved candidate; no claim of changed fixture. |
+| DOC-33 | LinuxAcceptance README historical Debian12/10.11.19 default, --target Debian13/11.8.9 disposable guest; native versus emulated distinctions retained. |
+| DOC-34 | Testing evidence explicitly identifies optional nightly_native_windows.py fixed 10.11 tools as historical test limit, not normal current Windows runtime. |
+| DOC-35 | Test inventory and SharedBrowser README distinguish source fixtures, packaged acceptance, native Pi, remote Chromium and live operations. |
+| DOC-36 | Index prioritises general release/user/developer tasks; owner's bespoke Pi and monitoring section separate. |
+| DOC-37 | Current photo handling and installer recovery in task/application references, not superseded History. |
+| DOC-38 | Index current v1.5.0 evidence and completed 14-activity programme; history points to retired evidence. |
+| DOC-39 | Map Block 2 owner remains current operator guide; November acceptance scope and no new operational claim explicitly bounded. |
+| DOC-40 | Map covers release, upgrade, recovery, platform guides, tests, historical evidence and current-state/ownership relationships; 8 required owners present and referenced. |
+| DOC-41 | Historical October handover and validation JSON relocated into history; exact approved new blobs and removed paths confirmed. |
+| DOC-42 | Missing manifest name preserved as historic reference rather than active broken link; single prior exception removed; fresh governed link check zero findings. No invented manifest. |
+| DOC-43 | Index/map/paired runbook link to full pre-upgrade archive capture and rollback sections; checker resolves links/anchors. |
+| DOC-44 | Four former paths retired to history with replacement blobs; earlier dated maintenance retained at stable paths, scope labelled. |
+| DOC-45 | History index and map separate dated measurements, past pending requirements, current authority and active procedures; current state owns outstanding work. |
+
+Seven committed Word packages and retained reviewed DOCX/PDF hashes exactly matched the final Activity 06 evidence. ZIP integrity verified; all members except word/document.xml unchanged from earlier originals; 78 previously visually reviewed pages and 90 image instances preserved. No new rendering, screenshots, device test or claim of external link availability. The newer Activity 06 status lag (GAP-22/DOC-13) is reconciled by the current-state and programme changes in this activity. GAP-25 remains an explicitly accepted frozen historical inventory, not sanitisation evidence.
+
+### Activity 07.4-07.5 automated and hosted enforcement
+
+At baseline, 18 existing regression tests passed and 40 targeted probes passed on the DEV PC with exit 0, zero failed/blocked. The assistant environment initially blocked two Bash parser executions; the complete DEV PC run validated both clean and invalid Bash. In-memory source overlays and temporary synthetic Git fixtures did not modify the actual branch, private settings, collections or live systems. Targeted diagnostic and advisory parser tests use synthetic reports (not new builds or external advisory queries); the actual pinned Gitleaks scanner both accepted clean synthetic history and detected one non-credential synthetic pattern, emitting only metadata. Reuse Activity 06 successful hosted actual builds/scans and normal application CI, rather than claiming a new release test.
+
+| Check | Targeted positive/negative evidence |
+| --- | --- |
+| CHK-01 | Baseline passes; synthetic unsupported SDK rejected. |
+| CHK-02 | Three exact existing approved runtime findings; changed Windows runtime rejected. |
+| CHK-03 | Zero baseline links; broken link rejected. |
+| CHK-04 | Baseline owners mapped; missing authoritative reference rejected. |
+| CHK-05 | Actual web change routed; complete body accepted; missing and inaccurate dispositions rejected; DG-07-F01 standalone runner finding corrected in 07.6. |
+| CHK-06 | Baseline versions aligned; unaligned release heading rejected. |
+| CHK-07 | Real committed whitespace diff and synthetic compiler/style diagnostics rejected; zero approved quality exceptions. |
+| CHK-08 | Python, PowerShell, Bash clean and malformed syntax probes passed on DEV PC. |
+| CHK-09 | Valid clean NuGet report accepted; synthetic transitive and Python advisories detected; no-source/skipped reports rejected. |
+| CHK-10 | Actual pinned scanner clean and synthetic pattern tests, metadata only; seven exact previously approved history findings retained. |
+| CHK-11 | Frozen 1456 exact identities; new prohibited path, changed old object and expanded exception record rejected; nonexpanding record accepted. |
+| CHK-12 | Baseline unchanged, altered migration and weakened schema hook rejected; actual schema tests remain in CI. |
+| CHK-13 | Missing field and unsupported classification rejected; substantive owner acceptance is procedural. |
+
+Activity 07.5 authenticated read-only owner API readback: public repo default main; squash-only and automatic branch deletion unchanged; single active Protect main ruleset 30628631, exactly refs/heads/main, no bypass, deletion/non-fast-forward protection, pull request required, review thread resolution, strict up-to-date status checks. Zero approving reviewers remains approved single-owner model; owner acceptance is procedural. All 11 required contexts from Actions app 15368 match the 8 normal plus 3 governance source job names exactly. Vulnerability-alerts GET exit 0; Dependabot security fixes enabled, not paused; secret scanning and push protection enabled; non-provider patterns/validity checks disabled as approved. CodeQL default setup configured weekly, standard runner, remote threat model, default suite; exact merge analyses C#, C/C++, JavaScript/TypeScript, Actions each 0, Python 5, no analysis error/warning. Open alerts 9-13 unchanged from previous disposition; #420 remains open follow-up. No changes to hosted settings, alert dismissal, live tests or actual prohibition bypass attempted.
+
+### Activity 07.6 synthetic scenarios and correction
+
+Ten dry runs of the agreed work classes against actual route/PR form functions and previous targeted probes. These are neither authorised application changes nor actual new features. Initial nine conforming, S06 partial; correction approved under DG-07-F01. Required owner review/material approval remains an independent procedural gate.
+
+| Scenario | Evidence and boundary |
+| --- | --- |
+| S01 Minor document | One required disposition; complete synthetic form accepted; actual source/wording check remains. |
+| S02 Application feature | Nine dispositions including both affected Word plant guides; existing Razor/edit and browser/lifecycle tests selected, no actual feature implemented. |
+| S03 Shared photo functionality | Eleven dispositions including both Word guides, photo owner and test inventory; existing PhotoPipeline and native/deletion/recovery tests selected, no new duplicate implementation. |
+| S04 Database migration | Five core required dispositions; new later synthetic migration plan, applied history and schema guard protected; actual isolated recovery/migration checks remain required. |
+| S05 Dependency/runtime | Thirteen dispositions including development, testing, platforms and notices; .NET 8, approval, actual lock/security/licence/platform evidence remain required. |
+| S06 Missing impact | Ordinary web source change without dispositions rejected. Initially standalone feature runner had zero required paths and no finding. Approved DG-07-F01 corrected exact-path routing. Actual authoritative map now requires CONTRIBUTING and testing-evidence; two omitted dispositions detected and complete synthetic form accepted. |
+| S07 Incomplete PR | Missing classification rejected. |
+| S08 Baseline expansion | Exact copied baseline plus added exception rejected. |
+| S09 Credential/prohibited artifact | Prohibited path rejected; actual pinned scanner synthetic test passed in 07.4. |
+| S10 Completion | Form permits an explicit pending owner acceptance (intended); no authority to merge. Actual PR #421 evidence demonstrates approval, match-head squash, CI, tree-equivalence, clean aligned main, cleanup and closure. |
+
+DG-07-F01 candidate comparison across 2627 tracked paths confirmed exactly one routing change (scripts/run-feature-checks.py); no other route changed. The actual authoritative map supplies two document requirements. All 20 checker regressions passed on the candidate and again on DEV PC after owner applied checksum-verified four-path patch (32 insertions/2 deletions, whitespace passed); includes two new tests for exact route and missing-disposition rejection/complete-record acceptance. S06 correction is locally verified; final committed/hosted results still pending. No exception, application, underlying feature-test script, dependency or workflow change.
+
+### Activity 07.7 local findings and acceptance recommendation
+
+All 29 governance gaps and 45 original DOC findings assessed, seven Word guides verified, all 13 control areas exercised and inspected hosted settings match approved configuration. The one newly found routing gap corrected and tested locally. GAP-22 status lag reconciled here; GAP-25 frozen historical identities remain approved residual. Semantic correctness, genuine approval, complete routing of every future change, architecture/reuse review, security completeness and installed/device/operational acceptance cannot be certified solely by CI. Keep CODE-01/CODE-02, separate issue #420, historical credential/data baseline dispositions, earlier illustrative screenshots, unavailable historical delivery manifest and manual historical workflow not re-run as previously accepted/documented. No sanitisation claim, no new operational work, no new costs. No fresh application release or deploy required.
+
+Recommendation: submit exact scoped correction and evidence for final local committed validation, hosted CI/Governance/CodeQL and owner independent review/acceptance. Do not mark 07 accepted or complete before owner approval, squash merge, post-merge CI and housekeeping. Activity 08 final programme acceptance/closure is a separate gate.

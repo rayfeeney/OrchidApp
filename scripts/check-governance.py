@@ -258,7 +258,7 @@ def route_subjects(changed):
                 p.startswith(('scripts/check-governance', 'scripts/audit-governance', 'scripts/prepare-governance',
                               'tests/Governance.Checks/', 'docs/maintenance/development-governance'))):
             subjects.update(('Governance / contribution / GitHub configuration', 'Tests, fixtures, CI and acceptance tooling'))
-        elif p.startswith('tests/'):
+        elif p.startswith('tests/') or p == 'scripts/run-feature-checks.py':
             subjects.add('Tests, fixtures, CI and acceptance tooling')
         elif p.startswith('database/'):
             subjects.add('Database scripts, schema, migrations, EF Core and SQL operations')
