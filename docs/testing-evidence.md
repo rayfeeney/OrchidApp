@@ -12,6 +12,8 @@ The active ruleset requires all eight standard CI jobs and three governance jobs
 
 Activity 07 validation at 20a308981292842657bbb5bc6f366bff3108a9ec: 18 existing regression tests and 40 targeted enforcement probes passed on the DEV PC (including the actual pinned scanner on a synthetic history). DG-07-F01 adds two regressions for the standalone feature-check runner's documentation impact route; all 20 passed after correction. The [programme](maintenance/development-governance-programme.md#activity-07---independent-validation-and-correction-dg-07-f01) records the scenario results, limits and the actual hosted control readback. This is governance validation, not a new application release or operational test.
 
+Activity 07 final acceptance: [PR #422](https://github.com/rayfeeney/OrchidApp/pull/422) passed all 17 checks at 8d65e80a5aaaee8201dc0bd4f9f28626622f1453. At merged revision 8476f3da907f061d490b68f0fea3f030279db1ea, CI 52149583088, Governance 52149583074 and CodeQL 52149582845 passed. The first post-merge governance attempt blocked CHK-07 during analyzer verification after all 14 builds passed; the failed-job rerun passed without repository or control changes. Cause unconfirmed; underlying command log was not retained by the workflow. See [Activity 07 closure](maintenance/development-governance-programme.md#activity-07-closure-27-december-2026) for exact scope and limitations. Activity 08 does not repeat earlier release or operational acceptance; its own applicable local and hosted checks remain required.
+
 ## Default feature checks
 
 ```powershell
