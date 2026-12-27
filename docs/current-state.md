@@ -1,5 +1,9 @@
 # Current state and fixed v1.4.0 work list
 
+## Development governance - new security follow-up
+
+DG-05-F03: initial CodeQL alert 12 identified an existing standby SMTP credential-storage concern. Owner accepted separate review of credential storage and operational file protections, with no live change authorised in Activity 05. The alert remains open; acceptance requires an explicitly approved security review and verification, not merely a successful scan. See the [governance programme](maintenance/development-governance-programme.md). General current-state reconciliation remains Activity 06.
+
 ## Pi 1 scheduled backup repair verified — 15 November 2026
 
 The 02:00 run failed on a dead legacy lock from the 14 November 20:01 manual
