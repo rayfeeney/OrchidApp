@@ -1,0 +1,118 @@
+name: OrchidApp Governance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: Governance structure and evidence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Prepare trusted change context
+        run: python scripts/prepare-governance-context.py --event "$GITHUB_EVENT_PATH" --event-name "$GITHUB_EVENT_NAME" --out "$RUNNER_TEMP/context"
+      - name: Verify governance checker negative and positive fixtures
+        run: python -B tests/Governance.Checks/checks.py -v
+      - name: Check committed structure, syntax, change and contribution evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--base "$(cat "$RUNNER_TEMP/context/base.txt")")
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            args+=(--pr-body "$RUNNER_TEMP/context/pr-body.txt")
+          fi
+          python -B scripts/check-governance.py "${args[@]}" \
+            --approved-baseline tests/Governance.Checks/structural-baseline.json \
+            --output "$RUNNER_TEMP/governance-structure.json"
+      - name: Retain metadata-only structural evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: governance-structure-evidence
+          path: ${{ runner.temp }}/governance-structure.json
+          if-no-files-found: warn
+
+  quality-dependencies:
+    name: Governance dependency and quality
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Prepare trusted change context
+        shell: pwsh
+        run: python scripts/prepare-governance-context.py --event $env:GITHUB_EVENT_PATH --event-name $env:GITHUB_EVENT_NAME --out "$env:RUNNER_TEMP/context"
+      - name: Run compiler and non-modifying analyzer checks
+        shell: pwsh
+        run: python -B scripts/audit-governance-quality.py --evidence "$env:RUNNER_TEMP/governance-quality" --approved-baseline tests/Governance.Checks/quality-baseline.json
+      - name: Install isolated pinned audit dependencies
+        shell: pwsh
+        run: |
+          python -m venv "$env:RUNNER_TEMP/governance-audit"
+          if ($LASTEXITCODE -ne 0) { throw 'Virtual environment creation failed' }
+          & "$env:RUNNER_TEMP/governance-audit/Scripts/python.exe" -m pip install --requirement tests/Governance.Checks/audit-requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Audit tool restore failed' }
+      - name: Audit resolved NuGet and Python dependencies
+        shell: pwsh
+        run: python -B scripts/audit-governance-dependencies.py --pip-python "$env:RUNNER_TEMP/governance-audit/Scripts/python.exe" --output "$env:RUNNER_TEMP/governance-dependencies.json"
+      - name: Retain structured quality and dependency evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: governance-quality-dependency-evidence
+          path: |
+            ${{ runner.temp }}/governance-quality/result.json
+            ${{ runner.temp }}/governance-dependencies.json
+          if-no-files-found: warn
+
+  secrets:
+    name: Governance secret detection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Prepare trusted change context
+        run: python scripts/prepare-governance-context.py --event "$GITHUB_EVENT_PATH" --event-name "$GITHUB_EVENT_NAME" --out "$RUNNER_TEMP/context"
+      - name: Retrieve and verify pinned Gitleaks archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/gitleaks"
+          archive="$RUNNER_TEMP/gitleaks/gitleaks_8.30.1_linux_x64.tar.gz"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+      - name: Scan committed history without reporting detected values
+        run: python -B scripts/audit-governance-secrets.py --gitleaks "$RUNNER_TEMP/gitleaks/gitleaks" --approved-baseline tests/Governance.Checks/secret-baseline.json --output "$RUNNER_TEMP/governance-secrets.json"
+      - name: Retain metadata-only secret detection evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: governance-secret-evidence
+          path: ${{ runner.temp }}/governance-secrets.json
+          if-no-files-found: warn

@@ -43,6 +43,8 @@ Changes to standards, tooling, check thresholds and baselines require the same c
 
 Use the [pull request template](.github/pull_request_template.md) as the consolidated record or link the approved work record containing the same information. Identify scope, classification, baseline revision, acceptance criteria, design decisions, implementation/platform impacts, documentation dispositions, validation and outstanding limitations. Record owner acceptance before merge and completion evidence after merge.
 
+For pull requests, retain the exact template field labels, fill their values (or link a specific approved work record), and list each routed documentation path as a bullet with the literal format `path | disposition | specific reason or evidence`. The governance checker reads the routing table in the documentation map, verifies the candidate paths and checks claimed updates against the reviewed Git diff. It does not prove the truth of rationale or owner approval; record the owner acceptance in the PR before merge. Do not claim post-merge checks before they occur. See the [governance check suite](tests/Governance.Checks/README.md) for commands, scope and baseline handling.
+
 ## Technical standards
 
 The [documentation ownership map](docs/documentation-map.md) identifies the technical contracts. Preserve established implementation patterns and naming conventions; do not introduce new patterns or dependencies without demonstrated need and owner approval. Avoid duplication, speculative abstractions and unnecessary platform divergence. Apply these minimum practices to changed code without unrelated historical remediation.

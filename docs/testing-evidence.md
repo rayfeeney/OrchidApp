@@ -31,6 +31,10 @@ The Pi 1 operational adoption candidate adds `python tests/HistoricalUpgrade.Che
 
 Run from the source repository root with .NET 8 and Python 3 available. The selected checks are executable programs, not a conventional test-discovery suite. Their current assertions determine success; a historical number of checks is not a pass criterion.
 
+## Governance checks
+
+The [governance check suite](../tests/Governance.Checks/README.md) provides the thirteen approved structural, evidence, quality, syntax, dependency and security check areas. It is distinct from executable feature and recovery validation. The [governance programme](maintenance/development-governance-programme.md) records the measured baseline, approved exceptions and actual activation/acceptance status. Existing feature and platform jobs remain required. A passing structural or security scan cannot establish semantic correctness, safe deployment or complete security.
+
 ## Default feature checks
 
 ```powershell

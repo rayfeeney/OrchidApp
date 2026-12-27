@@ -32,4 +32,6 @@
 - [ ] Applicable post-merge CI verified
 - [ ] Current status and repository housekeeping completed
 
+Retain the field labels and supply a specific value for each. In the documentation impact field write See dispositions below (or equivalent), followed by one bullet per routed document in the format `path | Updated / Reviewed - unaffected / Approved deferral / Superseded | specific reason or evidence` (choose exactly one disposition). Include direct changes to Markdown/Word files. Pending owner acceptance must be recorded as pending until actually obtained. Do not paste credentials or private data.
+
 Use the development process in `CONTRIBUTING.md` and the documentation impact routing in `docs/documentation-map.md`. Complete post-merge evidence after merge; do not pre-tick or claim success without evidence.
