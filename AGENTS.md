@@ -4,6 +4,19 @@
 
 Read [docs/index.md](docs/index.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before changing behaviour. Use [docs/documentation-map.md](docs/documentation-map.md) to identify the authoritative document for each area. Put new explanations, change summaries and reports under docs/, not at repository root. Keep required root files such as this file, README.md, CONTRIBUTING.md, RELEASE_NOTES.md and licence notices in their established locations.
 
+## Mandatory development lifecycle
+
+These rules apply to human and AI-assisted development alike, including documentation-only changes. Follow the [contribution process](CONTRIBUTING.md#development-process-and-acceptance) and [technical standards](CONTRIBUTING.md#technical-standards). The repository is authoritative; conversation history alone is not an approval record.
+
+- Establish approved scope, change classification, acceptance criteria and the source baseline before work begins.
+- Complete the recorded pre-implementation review, including existing patterns, dependencies, affected documentation and tests. Resolve material decisions and obtain owner approval before implementation. Use a controlled work package or programme for significant changes.
+- Make only approved changes, on a scoped branch, with relevant tests and current documentation.
+- Record actual validation results, limitations, document dispositions and deviations; obtain owner acceptance before merging.
+- Complete applicable post-merge CI, status reconciliation and repository housekeeping before closing work.
+- Apply requirements proportionately; a minor classification never bypasses a mandatory contract, security safeguard or material owner decision.
+- Follow the [security standards](CONTRIBUTING.md#security-and-repository-hygiene). Never commit credentials, private configuration, live collection data/backups or unnecessary local artifacts. Existing tracked data classification is not authority to delete or rewrite history.
+- Apply existing validation controls now. Additional approved automated checks and GitHub settings are delivered through the [governance programme](docs/maintenance/development-governance-programme.md); do not describe them as implemented before validation.
+
 ## Development governance
 
 - Carry out all application, database, script, configuration and documentation development on the designated Windows DEV PC.
@@ -155,9 +168,9 @@ The repository-root `.env` holds this development checkout's database credential
 
 ## Documentation is part of every code change
 
-Maintain docs/upgrade-checklist.md with every C01–C20 implementation or deployment-affecting change. Update its Windows/Linux actions and issue coverage together; record new settings, exact migrations, one-time actions, recurring verification and recovery implications. Keep unfinished requirements explicitly pending. Release preparation must produce a release-specific checklist and acceptance record; source/CI success alone does not certify an installed upgrade.
+Maintain docs/upgrade-checklist.md with every deployment-affecting change; preserve earlier C01–C20 coverage as historical evidence. Update its Windows/Linux actions and issue coverage together; record new settings, exact migrations, one-time actions, recurring verification and recovery implications. Keep unfinished requirements explicitly pending. Release preparation must produce a release-specific checklist and acceptance record; source/CI success alone does not certify an installed upgrade.
 
-- For each code, SQL, script, configuration, dependency, packaging or UI change, review the affected current guides and update them in the same change. Check this even when the code change appears small.
+- For every change use the [documentation impact routing](docs/documentation-map.md#documentation-impact-routing). Identify potential affected documents before implementation and record each disposition in accordance with [documentation maintenance](CONTRIBUTING.md#documentation-impact-and-maintenance). Update affected current guides in the same change; any deferral requires explicit owner approval and tracked follow-up.
 - Check referenced files, links, commands, setting names/defaults and platform scope against the implementation. Record what was actually validated. Do not claim a build proves install, database, device or recovery behaviour.
 - Keep general installation independent of the owner's bespoke monitoring installation. New databases must be created from database/schema/ and its required reference seeds alone; never create one by replaying database/migrations/. Migrations apply only to changes after creation. Keep baseline metadata compatible without requiring historical migration SQL for creation.
 - Record new implementation/documentation mismatches and remaining acceptance in [docs/current-state.md](docs/current-state.md), with affected files, status and acceptance checks. The [completed C01–C20 backlog](docs/history/code-change-backlog.md) preserves historical evidence. Do not write pending behaviour as already implemented.
@@ -177,7 +190,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Archive creation failed.' }
 
 Only the root dist is excluded; nested vendored web-library dist folders are required. The broad .env.* exclusion also omits .env.example from the ZIP. This is not a full backup or a guarantee that other files contain no secrets. See the [database creation contract](docs/database-creation.md) and [current work list](docs/current-state.md) for remaining release and operational work.
 
-Keep the installed Raspberry Pi/Linux process in the [Linux user guide](docs/user-guides/linux/installation-upgrade.md). Link other operator documents to it. The sequence is stop writers, verify backups, fetch the approved release, apply pending migrations, publish and deploy, then start and verify.
+Keep the installed Raspberry Pi/Linux process in the [Linux user guide](docs/user-guides/linux/installation-upgrade.md). Link other operator documents to it rather than duplicating operating commands. Follow the applicable approved source-selection, backup, migration, deployment and recovery procedure.
 
 ## Automated testing and MariaDB 11.8 programme
 

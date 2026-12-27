@@ -2,6 +2,98 @@
 
 Start with [developer setup](docs/development-setup.md) and the [documentation ownership map](docs/documentation-map.md). Run repository commands from the root. Use isolated development data, never the live collection.
 
+## Development process and acceptance
+
+Follow [AGENTS.md](AGENTS.md) in every development activity. The approved governance decisions and delivery status are recorded in the [governance programme](docs/maintenance/development-governance-programme.md). Use existing GitHub issues and pull requests for individual changes, and a repository-controlled work package or programme for significant work. Link evidence rather than duplicating it.
+
+### Classification
+
+Agree classification before implementation. Escalate if risk or scope increases.
+
+| Classification | Examples | Additional evidence |
+| --- | --- | --- |
+| Minor | Typographic/link fixes and narrow factual documentation corrections | Brief impact assessment, proportionate validation |
+| Standard | Defect fixes, features, workflow changes | Detailed impact assessment, material decision records and applicable regression evidence |
+| Significant | Architectural/runtime changes, new dependencies, database engine migration, major packaging changes | Controlled work package/programme, explicit material decisions, verified baseline and repeat regression, independent review |
+
+All classifications require approved scope, explicit acceptance criteria, applicable architecture review, documentation impact, validation, owner acceptance, scoped Git workflow and recorded completion. Do not classify risky changes as minor to bypass safeguards.
+
+### Lifecycle and gates
+
+| Stage | Mandatory work and evidence |
+| --- | --- |
+| 1. Requirements | Establish approved scope, exclusions, classification, acceptance criteria, source revision and working-tree status. |
+| 2. Pre-implementation | Record comparable implementations/contracts, reuse or intentional differences, affected platforms, dependencies, database/configuration/recovery implications, documentation impact and applicable tests. Explain non-applicable areas. |
+| 3. Design approval | Assign unique references to material decisions, record rationale and owner approval/rejection/deferral. Stop on unresolved material decisions or scope changes. |
+| 4. Implementation | Use a dedicated scoped branch from the appropriate verified main. Implement only approved changes, tests and documentation; preserve unrelated work. |
+| 5. Validation | Record commands, revision, results and limits; review diff and applicable automated controls. Significant changes require independent review of implementation and evidence before acceptance. |
+| 6. Review and acceptance | Trace each criterion to implementation and evidence; reconcile document dispositions and exceptions. Obtain owner acceptance before merge. CI success alone is insufficient. |
+| 7. Merge and verification | Use a pull request, verify applicable CI on the accepted revision and post-merge CI. No routine bypass. |
+| 8. Completion | Record actual closure, reconcile current project/issue/programme status, and complete repository housekeeping under AGENTS.md. |
+
+The owner controls material decisions, acceptance, expenditure, releases and operational deployments. Record approval in the issue, PR or repository-controlled work record, not solely in conversation history. If changes invalidate evidence on the accepted revision, repeat affected checks and renew acceptance where material. Record exceptions with scope, reason, risk, explicit owner approval and tracked follow-up; exceptions are not passed tests. Record unrelated findings as separate work.
+
+### Definition of completion and ongoing governance
+
+Verify the approved scope and each acceptance criterion; record decisions, compliance with technical standards, documentation dispositions and actual validation. Resolve required limitations or obtain a specific approved deferral. Closure requires owner acceptance, merged PR, applicable post-merge CI results, reconciled status and verified housekeeping. Do not silently close failed or blocked criteria.
+
+Changes to standards, tooling, check thresholds and baselines require the same controlled scope, evidence and approval as other development. Review the relevant control when governance failures recur, and review applicability of standards for significant changes. Do not reopen completed work without new evidence.
+
+### Required contribution evidence
+
+Use the [pull request template](.github/pull_request_template.md) as the consolidated record or link the approved work record containing the same information. Identify scope, classification, baseline revision, acceptance criteria, design decisions, implementation/platform impacts, documentation dispositions, validation and outstanding limitations. Record owner acceptance before merge and completion evidence after merge.
+
+## Technical standards
+
+The [documentation ownership map](docs/documentation-map.md) identifies the technical contracts. Preserve established implementation patterns and naming conventions; do not introduce new patterns or dependencies without demonstrated need and owner approval. Avoid duplication, speculative abstractions and unnecessary platform divergence. Apply these minimum practices to changed code without unrelated historical remediation.
+
+| Technology | Required practices |
+| --- | --- |
+| C# / .NET | Supported .NET 8 SDK/runtime and existing conventions; meaningful PascalCase types/public members and camelCase locals/parameters; nullable references, async I/O, deterministic disposal and explicit failure handling. Reuse shared services; do not hide exceptions or present failures as success. Review resolved dependencies and lockfiles. |
+| Razor / HTML / CSS / JavaScript | Reuse components and navigation/validation conventions; use meaningful labels, keyboard/focus support, readable contrast, responsive layout, safe output encoding and server-side validation. Verify affected browser/mobile flows. |
+| SQL / MariaDB | Canonical schema, naming, collation, transaction and migration contracts; parameterised values/trusted identifiers, explicit targets, stored procedures for structural writes and EF Core for other writes. Never edit applied history/generated exports manually. Validate fresh creation, migration, rollback boundaries and applicable Linux behaviour. |
+| PowerShell | Supported PowerShell versions, safe path/argument quoting, explicit target validation, checked errors and native exit codes, safe diagnostics; guard destructive operations and preserve recovery markers. |
+| Python | Clear names, explicit arguments, context managers for resources, checked subprocess results, meaningful errors and isolated fixtures. Separate policy from live operations; no destructive tests against collection endpoints. |
+| Bash | Quote expansions and paths, check exit statuses and target/ownership boundaries, appropriate error/cleanup handling; avoid unsafe expansion, ambiguous deletion, exposed credentials and unvalidated recovery operations. |
+
+Apply formatting, static analysis, syntax checks and build-warning policy proportionately. Establish evidenced baselines and prevent new/worsened violations; do not mass-format or silence warnings merely to pass. Tool choices, thresholds and exceptions are governed changes. Preserve existing executable checks and activate additional approved checks only after validation.
+
+## Documentation impact and maintenance
+
+Before implementation use [documentation impact routing](docs/documentation-map.md#documentation-impact-routing) to identify potentially affected authorities and platform/user guides. Record each document and one disposition:
+
+| Disposition | Required evidence |
+| --- | --- |
+| Updated | Exact path and checks of amended content. |
+| Reviewed – unaffected | Specific reason the current content remains correct. |
+| Approved deferral | Owner approval, reason, limitation/risk and tracked follow-up. Do not present deferred work as complete. |
+| Superseded | Preserved historical context, replacement pointer and corrected incoming links/index/map. |
+
+Validate applicable links, anchors, paths, commands, versions, setting names/defaults, platform scope and workflows against the implementation. Check affected user guides and shared Windows/Linux content; preserve useful screenshots and render/inspect all amended Word pages. Identify outstanding device validation. Do not satisfy impact assessment merely by touching a document. Maintain current status and release/upgrade requirements; preserve original historical evidence.
+
+## Validation selection and evidence
+
+| Change area | Applicable checks |
+| --- | --- |
+| Documentation | Internal links/anchors; compare commands, settings, versions and workflows to source; render/inspect changed Word guides. No application build required solely for docs unless affected or otherwise required by CI. |
+| Application / UI | Affected feature/regression, SQL/HTTP/browser checks; responsive/accessibility workflows. Add or amend meaningful regression tests for changed behaviour. |
+| Database / configuration | Fresh schema, migration, checksums, integrity/transaction and configuration defaults; isolated integration and cross-platform behaviour where affected. |
+| Dependencies / runtimes | Resolved dependency/security review, locked restore, applicable builds, regression and platform compatibility. |
+| Packaging / recovery | Validate actual artifacts, applicable install, upgrade, backup, restoration, rollback, data/photo/settings persistence and restart. |
+| Significant | Verified before/after regression baseline; independent technical review; record limitations. |
+
+Use the maintained [test inventory](docs/testing-evidence.md), existing fixtures and subject contracts to select checks. Distinguish Passed, Failed, Blocked, Not executed and Not applicable, with reasons for exclusions. Retain actual commands, revision, environment and results. Local checks, CI, installed fixtures and operational acceptance are distinct. Never run destructive tests on operational data or weaken meaningful assertions.
+
+## Security and repository hygiene
+
+Never commit credentials, private keys, private configuration, live collection data or backups. Use synthetic or explicitly approved sanitised specimens; preserve originals/checksums. Review diagnostic logs for private values; preserve parameterisation, explicit targeting, access boundaries, backup and destructive-operation safeguards. Review dependency vulnerabilities, compatibility and licensing. Exclude unnecessary generated artifacts, local runtime data and temporary files.
+
+Recurring dependency and secret scanning, prohibited-path checks and approved baselines are part of the agreed programme; verify activation/results before claiming compliance. Record findings and assessed risks; no new/worsened violation may be waived without specific justified owner approval and tracked follow-up. Classification of existing tracked artifacts is not authority for deletion or history rewrite.
+
+## Release and deployment acceptance
+
+Release creation, publication and operational deployment require explicit owner approval. Retain the approved revision, versions, artifact names/sizes/SHA-256/signing evidence, applicable regression and compliance results, current technical/user documentation, release notes, supported installation/upgrade and recovery evidence and accepted limitations. Reconcile current state and the release/upgrade checklist. Test actual release artifacts; distinguish installed fixtures from CI and operational deployment. Explicitly record untested paths. Follow the existing platform contracts; release acceptance does not authorise live deployment.
+
 ## Required contracts
 
 - MariaDB is the supported database engine. Validate case, collation and SQL behaviour on Linux as well as affected Windows packaging workflows.

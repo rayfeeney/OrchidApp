@@ -12,6 +12,8 @@ Use current guides below. For each procedure, check its stated implementation li
 
 ## Develop and maintain
 
+- [Development governance and documentation programme](maintenance/development-governance-programme.md), with [mandatory contribution process and standards](../CONTRIBUTING.md).
+
 - [Pi 1 operational historical ledger adoption candidate and validation limits](maintenance/pi130-operational-adoption.md), with [Linux operating procedure](user-guides/linux/installation-upgrade.md#historical-pi-1-v130-ledger-adoption)
 
 - [MySqlConnector security update (GHSA-473q-m89c-ghf8)](maintenance/mysqlconnector-security.md)
